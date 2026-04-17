@@ -1,17 +1,87 @@
-# OS files
+# 依赖
+node_modules/
+.pnpm/
+.yarn/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# 构建输出
+dist/
+dist-ssr/
+*.local
+
+# 环境变量
+.env
+.env.local
+.env.development
+.env.production
+.env.test
+
+# 敏感配置文件
+secret.js
+secret.json
+secret.py
+secrets.json
+config.json
+secrets/
+*.pem
+*.key
+*.crt
+*.p12
+
+# 日志文件
+*.log
+logs/
+server_output.log
+
+# 上传文件
+uploads/
+extracted-images/
+
+# 编辑器
+.vscode/*
+!.vscode/extensions.json
+.idea/
+*.swp
+*.swo
+*~
 .DS_Store
 Thumbs.db
 
-# IDE
-.vscode/
-.idea/
+# 系统文件
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
 
-# Temporary files
-*.tmp
-*.log
+# 备份文件
+*.bak
+*.backup
+backup-*/
 
-# Backend files (for reference only)
-# server.js
-# secret.js
-# package.json
-# node_modules/
+# 临时文件
+tmp/
+temp/
+
+# 测试覆盖
+coverage/
+.nyc_output/
+
+# 包管理器
+package-lock.json
+yarn.lock
+pnpm-lock.yaml
+shrinkwrap.json
+
+# TypeScript
+*.tsbuildinfo
+
+# 其他
+.eslintcache
+.stylelintcache
+.history
+.husky/_

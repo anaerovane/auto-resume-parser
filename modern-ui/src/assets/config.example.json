@@ -1,0 +1,8 @@
+{
+  "endpoint": "https://api.example.com/v3/chat/completions",
+  "apiKey": "your-llm-api-key-here",
+  "model": "example-model-name",
+  "mineruBaseUrl": "https://mineru.net/api/v4",
+  "mineruToken": "your-mineru-api-token-here",
+  "mineruMode": "v1"
+}

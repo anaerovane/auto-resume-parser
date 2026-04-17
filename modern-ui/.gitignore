@@ -1,0 +1,75 @@
+# 依赖
+node_modules/
+.pnpm/
+.yarn/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# 构建输出
+dist/
+dist-ssr/
+*.local
+*.log
+.cache/
+.out/
+.next/
+.nuxt/
+
+# 环境变量
+.env
+.env.local
+.env.development
+.env.production
+.env.test
+
+# 敏感文件
+secrets/
+*.pem
+*.key
+*.crt
+*.p12
+
+# 编辑器
+.vscode/*
+!.vscode/extensions.json
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# 系统文件
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# 测试覆盖
+coverage/
+.nyc_output/
+
+# 临时文件
+tmp/
+temp/
+uploads/
+extracted-images/
+
+# 包管理器
+package-lock.json
+yarn.lock
+pnpm-lock.yaml
+shrinkwrap.json
+
+# TypeScript
+*.tsbuildinfo
+
+# 其他
+.eslintcache
+.stylelintcache
+.history
+.husky/_

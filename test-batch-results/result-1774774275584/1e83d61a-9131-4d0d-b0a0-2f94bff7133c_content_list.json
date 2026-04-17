@@ -1,0 +1,99 @@
+[
+    {
+        "type": "text",
+        "text": "教育背景",
+        "text_level": 1,
+        "bbox": [
+            99,
+            155,
+            163,
+            168
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "table",
+        "img_path": "images/cacd7d788d2e6be7445c5d9feb5ee65c43ce58cabb3d617ed7d9d569e26af83f.jpg",
+        "table_caption": [],
+        "table_footnote": [],
+        "table_body": "<table><tr><td>南开大学数学科学学院</td><td>数学与应用数学</td><td>在读</td><td>2022.09-2026.6</td></tr><tr><td>◆学分绩86.42/100（排名专业前30%）</td><td colspan=\"3\">◆英语：雅思7.0 CET6 605</td></tr><tr><td colspan=\"4\">◆技能：熟练掌握Python、C++、SQL，熟悉PyTorch/Tensorflow深度学习架构，系统掌握Hadoop/StarRocks/Spark大数据生态，熟悉LangChain Agent架构，具备大模型蒸馏、量化、SFT/DPO/PPO微调、部署、推理优化、结构化输出、模型评估全流程经验</td></tr><tr><td colspan=\"4\">实习经历</td></tr><tr><td>字节跳动科技有限公司</td><td>TikTok Live</td><td>大数据agent实习生</td><td>2026.02-</td></tr><tr><td colspan=\"4\">◆构建基于Hadoop生态的ReAct架构数据全链路分析Agent，实现自动化异动检测、归因与分析</td></tr><tr><td>中国信息通信研究院（CAICT）</td><td>人工智能研究所</td><td>人工智能研究员实习生</td><td>2025.12-2026.02</td></tr><tr><td colspan=\"4\">◆负责大模型评测领域SOTA方法的复现与验证工作，执行deepspeed微调构造llm-as-judge领域适应打分器GlobalHealthAtlas</td></tr><tr><td>腾讯科技（北京）有限公司</td><td>云与智慧产业事业群</td><td>技术研究（数据科学）实习生</td><td>2025.07-2025.10</td></tr><tr><td colspan=\"4\">◆负责前沿机器学习在数据科学的应用，协助构建text2sql数据agent（负责RAG部分）</td></tr><tr><td colspan=\"4\">◆训练Dragonnet Uplift因果推断模型与MDP决策模型用于广告投放LTV提升项目，基于R-Adistributor构造新用户渠道侵蚀率测算算法</td></tr><tr><td>甲骨易（北京）语言科技股份有限公司</td><td>LanguageX</td><td>多模态大模型算法实习生</td><td>2024.07-2024.10</td></tr><tr><td colspan=\"4\">◆优化MinerU算法实现计算机视觉目标检测算法在复杂版面识别的应用，LoRA微调构建LanguageX多语言多模态算法机器翻译模型</td></tr><tr><td>作业帮教育科技（北京）有限公司</td><td>用户增长部门</td><td>教研算法实习生</td><td>2024.06-2024.07</td></tr><tr><td colspan=\"4\">◆完成用户增长算法模块的搭建，同时构建基础题目视频回答模型效果评估算法框架</td></tr><tr><td colspan=\"4\">校园经历</td></tr><tr><td colspan=\"2\">南开大学数学系省身班，南开大学数学系大类二班</td><td>班长</td><td>2023.06-</td></tr><tr><td colspan=\"4\">◆负责数学省身班（包括拔尖计划、强基计划）的日常事务及周中活动，策划组织学术拓展延申等特色活动，获得2025优秀共青团干部荣誉</td></tr><tr><td colspan=\"2\">南开大学数学科学学院</td><td>学生代表、助管</td><td>2024.06-</td></tr><tr><td colspan=\"4\">◆收集学生的意见并与学院及学校各部门联络，负责处理数学科学学院学生事务，担任新生学业导师</td></tr><tr><td colspan=\"2\">南开大学学生工作部</td><td>学生导师、助教</td><td>2023.06-</td></tr><tr><td colspan=\"4\">◆协调与举办公共计算机、公共数学相关辅导课程，担任Python程序设计、C++程序设计学生讲师，获得2024南开大学优秀助教</td></tr><tr><td colspan=\"2\">南开大学学生创新创业协会</td><td>技术部部长</td><td>2024.06-</td></tr><tr><td colspan=\"2\">南开大学学生事务委员会</td><td>调研部成员</td><td>2023.06-</td></tr><tr><td colspan=\"4\">项目经历</td></tr><tr><td colspan=\"2\">LRSAA：大规模遥感图像目标识别与自动标注框架</td><td>第一作者</td><td>2024.09-2025.06</td></tr><tr><td colspan=\"4\">◆将YOLOv11与MobileNetV3-SSD集成学习并引入泊松盘采样与重分割+EIoU-NMS，实现大范围遥感图像的高效精准目标识别与自动标注，论文“LRSAA: Large-scale Remote Sensing Image Target Recognition and Automatic Annotation”发表在IEEE ICGMRS 2025会议</td></tr><tr><td colspan=\"2\">面向NISQ设备的拓扑编码与物理启发式自组织量子脉冲神经网络</td><td>队长，第一作者</td><td>2024.09-2025.11</td></tr><tr><td colspan=\"4\">◆融合量子多体物理、统计物理与计算神经科学，提出一种自组织、物理启发的混合计算范式。在组合优化问题的模拟与“国基一号”量子机上实验中，在噪声环境下展现出优于标准QAOA的求解精度与鲁棒性。该项目获得2025挑战杯中国青年揭榜挂帅赛道优胜奖</td></tr><tr><td colspan=\"2\">用于电力行业碳排放测度的两阶段Transformer框架</td><td>队长，第一作者</td><td>2024.08-2026.01</td></tr><tr><td colspan=\"4\">◆提出将计量经济与深度学习融合的两阶段模型，先用双重固定效应模型提取线性结构，再用时空Transformer捕捉残差中的非线性动态，从而显著提升对火电厂碳排放的高频精准估算，该论文获得2024国研大数据建模大赛第二名</td></tr><tr><td colspan=\"2\">基于距离加权自注意力的多阶段深度学习法医混合STR图谱解析</td><td>队长，第一作者</td><td>2023.09-2025.08</td></tr><tr><td colspan=\"4\">◆将距离加权自注意力深度学习机制引入法医STR鉴定框架，构建端到端模型实现从原始混合DNA图谱到贡献者人数、比例、身份与去噪图谱的全链条智能解析，在法医学数据集上取得高精度，该论文获得2025深圳杯数学建模大赛全国优秀论文</td></tr></table>",
+        "bbox": [
+            97,
+            177,
+            902,
+            858
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "论文",
+        "text_level": 1,
+        "bbox": [
+            99,
+            860,
+            132,
+            873
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "list",
+        "sub_type": "text",
+        "list_items": [
+            "◆ Wuzheng Dong, Yujuan Zhu and Sheng Zhang, \"LRSAA: Large-Scale Remote Sensing Image Target Recognition and Automatic Annotation,\" 2025 6th International Conference on Geology, Mapping and Remote Sensing (ICGMRS) ",
+            "◆ Zhaokun Yan,Wuzheng Dong, Zhaohan Liu, Lijie Feng, Chengxiao Dai, Chen Tianqi, Yingting Li, Yi Zhang, Yunpu Ma, Binfan Liu, Wenting Wei, Tongning Wu , \"From Knowledge to Inference: Formalizing Specialized Public Health Reasoning on GlobalHealthAtlas\" (ICML 2026 under review) "
+        ],
+        "bbox": [
+            100,
+            882,
+            885,
+            929
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "header",
+        "text": "董梧铮 ",
+        "bbox": [
+            99,
+            67,
+            203,
+            92
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "header",
+        "text": "dwzzheng@outlook.com ",
+        "bbox": [
+            97,
+            103,
+            245,
+            115
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "header",
+        "text": "(+86) 17759089826 ",
+        "bbox": [
+            97,
+            120,
+            221,
+            131
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "header",
+        "text": "",
+        "bbox": [
+            774,
+            67,
+            897,
+            174
+        ],
+        "page_idx": 0
+    }
+]

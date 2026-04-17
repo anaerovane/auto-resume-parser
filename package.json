@@ -1,0 +1,16 @@
+{
+  "name": "resume-parser",
+  "version": "1.0.0",
+  "description": "简历解析工具",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "adm-zip": "^0.5.16",
+    "axios": "^1.6.0",
+    "express": "^4.18.0",
+    "multer": "^1.4.5-lts.1",
+    "node-fetch": "^2.7.0"
+  }
+}

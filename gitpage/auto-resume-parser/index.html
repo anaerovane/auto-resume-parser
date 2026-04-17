@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2026中国大学生计算机设计大赛人工智能赛道参赛作品</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="header-bar">
+        <img src="image.png" class="header-logo" alt="logo" onerror="this.style.display='none'">
+        <h1 class="header-title">2026中国大学生计算机设计大赛人工智能赛道参赛作品</h1>
+    </div>
+
+    <div class="container">
+        <div class="column left-column">
+            <div class="column-header">📥 操作区</div>
+            <div class="column-content">
+                <div class="api-config">
+                    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+                        <span style="font-weight:600;font-size:13px;">API配置</span>
+                    </div>
+                    <div class="form-group" style="margin-bottom:8px;">
+                        <label style="font-size:12px;display:block;margin-bottom:4px;">Volcengine Ark API Key</label>
+                        <input type="password" id="apiKeyInput"
+                               placeholder="输入API Key (sk-...)"
+                               style="width:100%;padding:8px 10px;border:1px solid #d1d5db;border-radius:6px;font-size:12px;">
+                    </div>
+                    <div style="font-size:11px;color:#6b7280;">
+                        您的API Key仅在本地使用，不会被上传到任何服务器
+                    </div>
+                </div>
+
+                <hr style="margin:12px 0;border:none;border-top:1px dashed #e5e7eb;">
+
+                <div class="upload-area" id="uploadArea">
+                    <div class="upload-icon">📄</div>
+                    <div class="upload-text">点击或拖拽上传PDF文件</div>
+                </div>
+                <input type="file" id="fileInput" accept=".pdf,.txt,.md">
+
+                <div id="fileInfo" style="display: none;"></div>
+                <div id="statusArea"></div>
+
+                <button class="btn btn-primary" id="extractBtn" disabled>
+                    🔄 解析PDF (或粘贴Markdown)
+                </button>
+                <button class="btn btn-success" id="formatBtn" disabled>
+                    📋 生成简历表单
+                </button>
+                <button class="btn btn-secondary" id="clearBtn" disabled>
+                    🔃 清空
+                </button>
+
+                <hr>
+
+                <div class="template-section">
+                    <div class="template-section-header">
+                        <h3>⚙️ 简历模板管理</h3>
+                        <button class="btn btn-small btn-primary" id="addSectionBtn">+ 添加部分</button>
+                    </div>
+                    <div id="templateContainer"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="column center-column">
+            <div class="column-header">📑 PDF / Markdown</div>
+            <div class="column-content">
+                <div class="pdf-container" id="pdfContainer">
+                    <div class="pdf-placeholder">
+                        <div>📑</div>
+                        <div>请先上传文件或粘贴Markdown</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="column right-column">
+            <div class="column-header">📝 Markdown (可编辑)</div>
+            <div class="column-content" id="markdownContainer">
+                <div class="markdown-placeholder">
+                    转换后的Markdown将显示在这里
+                </div>
+            </div>
+        </div>
+
+        <div class="column right-column" style="background: #fafbfc;">
+            <div class="column-header">
+                📋 简历表单
+                <button class="btn btn-small btn-success" id="exportBtn" style="width: auto; padding: 8px 14px; font-size: 13px; margin: 0;" disabled>
+                    📥 导出
+                </button>
+            </div>
+            <div class="column-content form-container" id="formContainer">
+                <div class="markdown-placeholder">
+                    生成后的简历表单将显示在这里
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="edit-modal" id="editModal">
+        <div class="edit-modal-content">
+            <h2 id="modalTitle">编辑</h2>
+            <div id="modalBody"></div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" id="cancelModalBtn">取消</button>
+                <button class="btn btn-primary" id="saveModalBtn">保存</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="config.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>

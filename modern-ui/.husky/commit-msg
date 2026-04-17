@@ -1,0 +1,22 @@
+#!/usr/bin/env sh
+. "$(dirname -- "$0")/_/husky.sh"
+
+# 提交消息格式检查
+commit_msg=$(cat "$1")
+
+# 提交消息不能为空
+if [ -z "$commit_msg" ]; then
+  echo "错误: 提交消息不能为空"
+  exit 1
+fi
+
+# 提交消息长度检查
+if [ ${#commit_msg} -gt 100 ]; then
+  echo "警告: 提交消息过长（超过100字符），建议使用简短的主题行和详细的正文"
+fi
+
+# 检查是否包含类型前缀（可选，但推荐）
+# 例如: feat:, fix:, chore:, docs:, style:, refactor:, test:
+if [[ ! "$commit_msg" =~ ^(feat|fix|chore|docs|style|refactor|test|build|ci|perf) ]]; then
+  echo "提示: 建议使用类型前缀（如 feat:, fix:, chore: 等）"
+fi

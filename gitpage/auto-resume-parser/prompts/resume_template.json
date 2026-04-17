@@ -1,0 +1,389 @@
+{
+  "sections": [
+    {
+      "id": "sec_personal",
+      "name": "个人信息",
+      "description": "基本的个人联系方式",
+      "enabled": true,
+      "allowMultiple": false,
+      "fields": [
+        {
+          "id": "field_name",
+          "label": "姓名",
+          "type": "text",
+          "format": "",
+          "required": true,
+          "options": []
+        },
+        {
+          "id": "field_phone",
+          "label": "电话",
+          "type": "text",
+          "format": "",
+          "required": true,
+          "options": []
+        },
+        {
+          "id": "field_email",
+          "label": "邮箱",
+          "type": "text",
+          "format": "",
+          "required": true,
+          "options": []
+        },
+        {
+          "id": "field_age",
+          "label": "年龄",
+          "type": "number",
+          "format": "",
+          "required": false,
+          "options": []
+        },
+        {
+          "id": "field_location",
+          "label": "现居地",
+          "type": "text",
+          "format": "",
+          "required": false,
+          "options": []
+        },
+        {
+          "id": "field_gender",
+          "label": "性别",
+          "type": "select",
+          "format": "",
+          "required": false,
+          "options": ["男", "女", "其他"]
+        }
+      ]
+    },
+    {
+      "id": "sec_job_intention",
+      "name": "求职意向",
+      "description": "期望的职位和目标",
+      "enabled": true,
+      "allowMultiple": false,
+      "fields": [
+        {
+          "id": "field_position",
+          "label": "期望职位",
+          "type": "text",
+          "format": "",
+          "required": true,
+          "options": []
+        },
+        {
+          "id": "field_salary",
+          "label": "期望薪资",
+          "type": "text",
+          "format": "",
+          "required": false,
+          "options": []
+        },
+        {
+          "id": "field_work_location",
+          "label": "工作地点",
+          "type": "text",
+          "format": "",
+          "required": false,
+          "options": []
+        },
+        {
+          "id": "field_employment_type",
+          "label": "工作类型",
+          "type": "radio",
+          "format": "",
+          "required": false,
+          "options": ["全职", "兼职", "实习", "远程"]
+        }
+      ]
+    },
+    {
+      "id": "sec_education",
+      "name": "教育背景",
+      "description": "学校、专业和学历",
+      "enabled": true,
+      "allowMultiple": true,
+      "fields": [
+        {
+          "id": "field_school",
+          "label": "学校",
+          "type": "text",
+          "format": "",
+          "required": true,
+          "options": []
+        },
+        {
+          "id": "field_major",
+          "label": "专业",
+          "type": "text",
+          "format": "",
+          "required": true,
+          "options": []
+        },
+        {
+          "id": "field_degree",
+          "label": "学历",
+          "type": "select",
+          "format": "",
+          "required": true,
+          "options": ["博士", "硕士", "本科", "专科", "高中"]
+        },
+        {
+          "id": "field_start_date",
+          "label": "开始日期",
+          "type": "date",
+          "format": "YYYY-MM",
+          "required": true,
+          "options": []
+        },
+        {
+          "id": "field_end_date",
+          "label": "结束日期",
+          "type": "date",
+          "format": "YYYY-MM",
+          "required": false,
+          "options": []
+        },
+        {
+          "id": "field_gpa",
+          "label": "GPA",
+          "type": "text",
+          "format": "",
+          "required": false,
+          "options": []
+        }
+      ]
+    },
+    {
+      "id": "sec_internship",
+      "name": "实习经历",
+      "description": "相关实习经验",
+      "enabled": true,
+      "allowMultiple": true,
+      "fields": [
+        {
+          "id": "field_company",
+          "label": "公司名称",
+          "type": "text",
+          "format": "",
+          "required": true,
+          "options": []
+        },
+        {
+          "id": "field_position",
+          "label": "职位",
+          "type": "text",
+          "format": "",
+          "required": true,
+          "options": []
+        },
+        {
+          "id": "field_start_date",
+          "label": "开始日期",
+          "type": "date",
+          "format": "YYYY-MM",
+          "required": true,
+          "options": []
+        },
+        {
+          "id": "field_end_date",
+          "label": "结束日期",
+          "type": "date",
+          "format": "YYYY-MM",
+          "required": true,
+          "options": []
+        },
+        {
+          "id": "field_description",
+          "label": "工作内容",
+          "type": "textarea",
+          "format": "",
+          "required": true,
+          "options": []
+        }
+      ]
+    },
+    {
+      "id": "sec_work",
+      "name": "工作经历",
+      "description": "全职工作经验",
+      "enabled": true,
+      "allowMultiple": true,
+      "fields": [
+        {
+          "id": "field_company",
+          "label": "公司名称",
+          "type": "text",
+          "format": "",
+          "required": true,
+          "options": []
+        },
+        {
+          "id": "field_position",
+          "label": "职位",
+          "type": "text",
+          "format": "",
+          "required": true,
+          "options": []
+        },
+        {
+          "id": "field_start_date",
+          "label": "开始日期",
+          "type": "date",
+          "format": "YYYY-MM",
+          "required": true,
+          "options": []
+        },
+        {
+          "id": "field_end_date",
+          "label": "结束日期",
+          "type": "date",
+          "format": "YYYY-MM",
+          "required": false,
+          "options": []
+        },
+        {
+          "id": "field_description",
+          "label": "工作内容",
+          "type": "textarea",
+          "format": "",
+          "required": true,
+          "options": []
+        }
+      ]
+    },
+    {
+      "id": "sec_project",
+      "name": "项目经历",
+      "description": "相关项目经验",
+      "enabled": true,
+      "allowMultiple": true,
+      "fields": [
+        {
+          "id": "field_project_name",
+          "label": "项目名称",
+          "type": "text",
+          "format": "",
+          "required": true,
+          "options": []
+        },
+        {
+          "id": "field_role",
+          "label": "角色",
+          "type": "text",
+          "format": "",
+          "required": true,
+          "options": []
+        },
+        {
+          "id": "field_start_date",
+          "label": "开始日期",
+          "type": "date",
+          "format": "YYYY-MM",
+          "required": true,
+          "options": []
+        },
+        {
+          "id": "field_end_date",
+          "label": "结束日期",
+          "type": "date",
+          "format": "YYYY-MM",
+          "required": false,
+          "options": []
+        },
+        {
+          "id": "field_description",
+          "label": "项目描述",
+          "type": "textarea",
+          "format": "",
+          "required": true,
+          "options": []
+        }
+      ]
+    },
+    {
+      "id": "sec_campus",
+      "name": "校园活动",
+      "description": "学生会、社团等经历",
+      "enabled": true,
+      "allowMultiple": true,
+      "fields": [
+        {
+          "id": "field_organization",
+          "label": "组织名称",
+          "type": "text",
+          "format": "",
+          "required": false,
+          "options": []
+        },
+        {
+          "id": "field_position",
+          "label": "职位",
+          "type": "text",
+          "format": "",
+          "required": false,
+          "options": []
+        },
+        {
+          "id": "field_description",
+          "label": "主要工作",
+          "type": "textarea",
+          "format": "",
+          "required": false,
+          "options": []
+        }
+      ]
+    },
+    {
+      "id": "sec_skills",
+      "name": "技能特长",
+      "description": "专业技能和证书",
+      "enabled": true,
+      "allowMultiple": false,
+      "fields": [
+        {
+          "id": "field_languages",
+          "label": "语言能力",
+          "type": "text",
+          "format": "",
+          "required": false,
+          "options": []
+        },
+        {
+          "id": "field_technical_skills",
+          "label": "专业技能",
+          "type": "textarea",
+          "format": "",
+          "required": false,
+          "options": []
+        },
+        {
+          "id": "field_certificates",
+          "label": "证书",
+          "type": "text",
+          "format": "",
+          "required": false,
+          "options": []
+        }
+      ]
+    },
+    {
+      "id": "sec_other",
+      "name": "其他信息",
+      "description": "无法归类的其他信息",
+      "enabled": true,
+      "allowMultiple": false,
+      "fields": [
+        {
+          "id": "field_remarks",
+          "label": "备注",
+          "type": "textarea",
+          "format": "",
+          "required": false,
+          "options": []
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,151 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* 自定义动画和过渡效果 */
+@layer utilities {
+  /* 波纹效果 */
+  .ripple-effect {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .ripple-effect::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 5px;
+    height: 5px;
+    background: rgba(255, 255, 255, 0.7);
+    opacity: 0;
+    border-radius: 100%;
+    transform: scale(1, 1) translate(-50%);
+    transform-origin: 50% 50%;
+  }
+
+  .ripple-effect:focus:not(:active)::after {
+    animation: ripple 0.6s ease-out;
+  }
+
+  /* 可折叠区域过渡 */
+  .collapsible-transition {
+    transition: max-height 0.3s ease-out, opacity 0.3s ease-out;
+  }
+
+  /* 进度条动画 */
+  .progress-animation {
+    transition: width 0.3s ease-out;
+  }
+
+  /* 步骤切换动画 */
+  .step-transition-enter {
+    animation: step-enter 0.5s ease-out;
+  }
+
+  .step-transition-exit {
+    animation: step-exit 0.5s ease-out;
+  }
+
+  /* 文件上传区域悬停效果 */
+  .upload-area-hover {
+    transition: all 0.3s ease-out;
+  }
+
+  .upload-area-hover:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+  }
+
+  /* 卡片悬停效果 */
+  .card-hover {
+    transition: all 0.3s ease-out;
+  }
+
+  .card-hover:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 20px 25px rgba(0, 0, 0, 0.15);
+  }
+
+  /* 按钮按压效果 */
+  .button-press:active {
+    transform: scale(0.98);
+  }
+}
+
+/* 全局样式重置 */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body, #root {
+  height: 100%;
+  width: 100%;
+}
+
+body {
+  font-family: theme('fontFamily.sans');
+  background-color: theme('colors.gray.50');
+  color: theme('colors.gray.900');
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* 滚动条样式 */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: theme('colors.gray.100');
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: theme('colors.gray.300');
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: theme('colors.gray.400');
+}
+
+/* 选择文本样式 */
+::selection {
+  background-color: theme('colors.primary.200');
+  color: theme('colors.gray.900');
+}
+
+/* 焦点样式 */
+:focus-visible {
+  outline: 2px solid theme('colors.primary.500');
+  outline-offset: 2px;
+}
+
+/* 禁用状态样式 */
+[disabled] {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* 响应式字体大小 */
+@media (max-width: 640px) {
+  html {
+    font-size: 14px;
+  }
+}
+
+/* 打印样式 */
+@media print {
+  .no-print {
+    display: none !important;
+  }
+
+  body {
+    background: white !important;
+    color: black !important;
+  }
+}

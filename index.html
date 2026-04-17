@@ -4,87 +4,1065 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>2026中国大学生计算机设计大赛人工智能赛道参赛作品</title>
-    <link rel="stylesheet" href="styles.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* 顶部标题栏 */
+        .header-bar {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            padding: 8px 24px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            z-index: 100;
+        }
+
+        .header-logo {
+            height: 50px;
+            width: auto;
+            border-radius: 8px;
+        }
+
+        .header-title {
+            color: white;
+            font-size: 18px;
+            font-weight: 700;
+            margin: 0;
+            flex: 1;
+            text-align: center;
+            line-height: 1.4;
+        }
+
+        .header-title .title-main {
+            font-size: 20px;
+            letter-spacing: 2px;
+        }
+
+        .header-title .title-sub {
+            font-size: 11px;
+            font-weight: 400;
+            opacity: 0.8;
+            letter-spacing: 0.5px;
+        }
+
+        .header-title .title-email {
+            font-size: 11px;
+            font-weight: 400;
+            opacity: 0.7;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            height: 100vh;
+            overflow: hidden;
+            background: #f0f2f5;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .container {
+            display: flex;
+            flex: 1;
+            gap: 8px;
+            background: #e8ecf0;
+            padding: 8px;
+            overflow: hidden;
+        }
+
+        .column {
+            background: white;
+            display: flex;
+            flex-direction: column;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            overflow: hidden;
+        }
+
+        .column-header {
+            padding: 14px 16px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            font-weight: 600;
+            font-size: 15px;
+            text-align: center;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .column-content {
+            flex: 1;
+            overflow: auto;
+            padding: 16px;
+        }
+
+        /* 左侧列 - 操作区 */
+        .left-column {
+            width: 360px;
+            min-width: 360px;
+        }
+
+        .upload-area {
+            position: relative;
+            border: 2px dashed #667eea;
+            border-radius: 12px;
+            padding: 40px 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-bottom: 16px;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            overflow: hidden;
+        }
+
+        .upload-area:hover {
+            background: linear-gradient(135deg, #e0e7ff 0%, #c7d2fe 100%);
+            border-color: #4f46e5;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.2);
+        }
+
+        .upload-area.dragover {
+            background: linear-gradient(135deg, #dbeafe 0%, #bfdbfe 100%);
+            border-color: #2563eb;
+        }
+
+        .upload-icon {
+            font-size: 56px;
+            margin-bottom: 12px;
+        }
+
+        .upload-text {
+            color: #374151;
+            font-size: 15px;
+            font-weight: 500;
+        }
+
+        .file-info {
+            background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+            padding: 14px;
+            border-radius: 10px;
+            margin-bottom: 16px;
+            font-size: 13px;
+            word-break: break-all;
+            border: 1px solid #bae6fd;
+        }
+
+        .file-info strong {
+            color: #0369a1;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 12px 16px;
+            border: none;
+            border-radius: 10px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-bottom: 12px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+
+        .btn:active {
+            transform: translateY(0);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: linear-gradient(135deg, #5a67d8 0%, #6b46c1 100%);
+        }
+
+        .btn-primary:disabled {
+            background: #cbd5e1;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        .btn-success {
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            color: white;
+        }
+
+        .btn-success:hover {
+            background: linear-gradient(135deg, #059669 0%, #047857 100%);
+        }
+
+        .btn-success:disabled {
+            background: #94a3b8;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        .btn-secondary {
+            background: linear-gradient(135deg, #64748b 0%, #475569 100%);
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background: linear-gradient(135deg, #475569 0%, #334155 100%);
+        }
+
+        .btn-small {
+            padding: 8px 12px;
+            font-size: 12px;
+            margin-bottom: 8px;
+            width: auto;
+        }
+
+        .btn-warning {
+            background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+            color: white;
+        }
+
+        .btn-warning:hover {
+            background: linear-gradient(135deg, #d97706 0%, #b45309 100%);
+        }
+
+        .btn-danger {
+            background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+            color: white;
+        }
+
+        .btn-danger:hover {
+            background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%);
+        }
+
+        .status {
+            padding: 14px;
+            border-radius: 10px;
+            font-size: 14px;
+            margin-bottom: 16px;
+            font-weight: 500;
+        }
+
+        .status-info {
+            background: linear-gradient(135deg, #dbeafe 0%, #bfdbfe 100%);
+            color: #1e40af;
+            border: 1px solid #93c5fd;
+        }
+
+        .status-success {
+            background: linear-gradient(135deg, #d1fae5 0%, #a7f3d0 100%);
+            color: #065f46;
+            border: 1px solid #6ee7b7;
+        }
+
+        .status-error {
+            background: linear-gradient(135deg, #fee2e2 0%, #fecaca 100%);
+            color: #991b1b;
+            border: 1px solid #fca5a5;
+        }
+
+        /* 中间列 - PDF预览 */
+        .center-column, .right-column {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .pdf-container {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #374151 0%, #1f2937 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .pdf-container iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        .pdf-placeholder {
+            color: #9ca3af;
+            text-align: center;
+        }
+
+        .pdf-placeholder div:first-child {
+            font-size: 64px;
+            margin-bottom: 16px;
+        }
+
+        /* Markdown 显示 */
+        .markdown-output {
+            width: 100%;
+            height: 100%;
+            padding: 16px;
+            border: 2px solid #e5e7eb;
+            border-radius: 10px;
+            font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
+            font-size: 13px;
+            line-height: 1.7;
+            resize: none;
+            background: #fafafa;
+            transition: border-color 0.2s;
+        }
+
+        .markdown-output:focus {
+            outline: none;
+            border-color: #667eea;
+            background: white;
+        }
+
+        .markdown-placeholder {
+            color: #9ca3af;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100%;
+            font-size: 15px;
+        }
+
+        /* 加载动画 */
+        .loading {
+            display: inline-block;
+            width: 18px;
+            height: 18px;
+            border: 2px solid #ffffff;
+            border-radius: 50%;
+            border-top-color: transparent;
+            animation: spin 0.8s linear infinite;
+            margin-right: 8px;
+            vertical-align: middle;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        #fileInput {
+            display: none;
+        }
+
+        /* 分隔线 */
+        hr {
+            border: none;
+            border-top: 2px dashed #e5e7eb;
+            margin: 20px 0;
+        }
+
+        /* 简历表单样式 */
+        .form-container {
+            padding: 0;
+        }
+
+        .form-section {
+            background: white;
+            border: 2px solid #e5e7eb;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            overflow: hidden;
+            transition: all 0.3s;
+        }
+
+        .form-section:hover {
+            border-color: #c4b5fd;
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.1);
+        }
+
+        .form-section-header {
+            background: linear-gradient(135deg, #f3f4f6 0%, #e5e7eb 100%);
+            padding: 14px 18px;
+            border-bottom: 2px solid #e5e7eb;
+            font-weight: 700;
+            font-size: 15px;
+            color: #374151;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .form-section-desc {
+            font-size: 12px;
+            color: #6b7280;
+            font-weight: normal;
+            margin-top: 4px;
+        }
+
+        .form-section-body {
+            padding: 18px;
+        }
+
+        .form-field {
+            margin-bottom: 18px;
+        }
+
+        .form-field:last-child {
+            margin-bottom: 0;
+        }
+
+        .form-field label {
+            display: block;
+            font-size: 14px;
+            font-weight: 600;
+            color: #4b5563;
+            margin-bottom: 8px;
+        }
+
+        .form-field label .required {
+            color: #ef4444;
+            margin-left: 4px;
+        }
+
+        .form-field input[type="text"],
+        .form-field input[type="number"],
+        .form-field input[type="date"],
+        .form-field select,
+        .form-field textarea {
+            width: 100%;
+            padding: 12px 14px;
+            border: 2px solid #e5e7eb;
+            border-radius: 8px;
+            font-size: 14px;
+            transition: all 0.2s;
+            font-family: inherit;
+        }
+
+        .form-field input[type="text"]:focus,
+        .form-field input[type="number"]:focus,
+        .form-field input[type="date"]:focus,
+        .form-field select:focus,
+        .form-field textarea:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .form-field textarea {
+            min-height: 100px;
+            resize: vertical;
+            line-height: 1.6;
+        }
+
+        .form-field.empty input,
+        .form-field.empty textarea,
+        .form-field.empty select {
+            border-color: #fbbf24;
+            background: #fefce8;
+        }
+
+        .field-hint {
+            font-size: 12px;
+            color: #9ca3af;
+            margin-top: 6px;
+        }
+
+        .field-hint.warning {
+            color: #d97706;
+        }
+
+        /* 多选/单选样式 */
+        .radio-group, .checkbox-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            padding: 8px 0;
+        }
+
+        .radio-option, .checkbox-option {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            cursor: pointer;
+            padding: 8px 14px;
+            background: #f9fafb;
+            border: 2px solid #e5e7eb;
+            border-radius: 8px;
+            transition: all 0.2s;
+        }
+
+        .radio-option:hover, .checkbox-option:hover {
+            background: #f3f4f6;
+            border-color: #c4b5fd;
+        }
+
+        .radio-option.selected, .checkbox-option.selected {
+            background: linear-gradient(135deg, #ede9fe 0%, #ddd6fe 100%);
+            border-color: #8b5cf6;
+        }
+
+        .radio-option input, .checkbox-option input {
+            margin: 0;
+            cursor: pointer;
+        }
+
+        /* 多段经历卡片 */
+        .experience-card {
+            background: #f9fafb;
+            border: 2px solid #e5e7eb;
+            border-radius: 10px;
+            padding: 16px;
+            margin-bottom: 12px;
+            position: relative;
+        }
+
+        .experience-card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .experience-card-title {
+            font-weight: 600;
+            color: #374151;
+            font-size: 14px;
+        }
+
+        .add-experience-btn {
+            width: 100%;
+            padding: 12px;
+            border: 2px dashed #c4b5fd;
+            background: #f5f3ff;
+            color: #7c3aed;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.2s;
+        }
+
+        .add-experience-btn:hover {
+            background: #ede9fe;
+            border-color: #a78bfa;
+        }
+
+        /* 模板管理 */
+        .template-section {
+            margin-top: 12px;
+            padding-top: 12px;
+        }
+
+        .template-section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .template-section-header h3 {
+            font-size: 14px;
+            color: #374151;
+            font-weight: 700;
+        }
+
+        .template-item {
+            background: #f9fafb;
+            border: 2px solid #e5e7eb;
+            border-radius: 10px;
+            padding: 12px;
+            margin-bottom: 10px;
+            transition: all 0.2s;
+        }
+
+        .template-item:hover {
+            border-color: #c4b5fd;
+        }
+
+        .template-item-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .template-item-name {
+            font-weight: 600;
+            font-size: 13px;
+            color: #374151;
+        }
+
+        .template-item-controls {
+            display: flex;
+            gap: 6px;
+        }
+
+        .template-item-controls button {
+            padding: 5px 10px;
+            font-size: 11px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .field-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 8px 0;
+            border-top: 1px solid #e5e7eb;
+            font-size: 12px;
+        }
+
+        .field-item:first-child {
+            border-top: none;
+        }
+
+        .field-label {
+            color: #4b5563;
+        }
+
+        .field-type {
+            color: #9ca3af;
+            font-size: 11px;
+            padding: 2px 8px;
+            background: #e5e7eb;
+            border-radius: 10px;
+        }
+
+        .field-controls button {
+            padding: 3px 8px;
+            font-size: 10px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            margin-left: 4px;
+        }
+
+        .toggle-switch {
+            position: relative;
+            display: inline-block;
+            width: 40px;
+            height: 22px;
+        }
+
+        .toggle-switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .toggle-slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: #d1d5db;
+            transition: .3s;
+            border-radius: 22px;
+        }
+
+        .toggle-slider:before {
+            position: absolute;
+            content: "";
+            height: 16px;
+            width: 16px;
+            left: 3px;
+            bottom: 3px;
+            background-color: white;
+            transition: .3s;
+            border-radius: 50%;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+
+        input:checked + .toggle-slider {
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+        }
+
+        input:checked + .toggle-slider:before {
+            transform: translateX(18px);
+        }
+
+        /* 编辑模态框 */
+        .edit-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.5);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(4px);
+        }
+
+        .edit-modal.active {
+            display: flex;
+        }
+
+        .edit-modal-content {
+            background: white;
+            padding: 28px;
+            border-radius: 16px;
+            width: 450px;
+            max-width: 90%;
+            max-height: 85vh;
+            overflow: auto;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+
+        .edit-modal-content h2 {
+            margin-bottom: 20px;
+            color: #1f2937;
+            font-size: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #4b5563;
+            font-size: 14px;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 12px 14px;
+            border: 2px solid #e5e7eb;
+            border-radius: 8px;
+            font-size: 14px;
+            font-family: inherit;
+            transition: border-color 0.2s;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .modal-footer {
+            margin-top: 24px;
+            display: flex;
+            gap: 10px;
+            justify-content: flex-end;
+        }
+
+        /* 滚动条美化 */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: linear-gradient(135deg, #5a67d8 0%, #6b46c1 100%);
+        }
+
+        /* ===== 模式切换按钮 ===== */
+        .mode-switcher {
+            display: flex;
+            gap: 4px;
+            background: rgba(255,255,255,0.15);
+            border-radius: 10px;
+            padding: 4px;
+        }
+        .mode-btn {
+            padding: 6px 16px;
+            border: none;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            color: rgba(255,255,255,0.7);
+            background: transparent;
+        }
+        .mode-btn:hover {
+            color: white;
+            background: rgba(255,255,255,0.1);
+        }
+        .mode-btn.active {
+            background: rgba(255,255,255,0.25);
+            color: white;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+        }
+
+        /* ===== AI 对话界面 ===== */
+        .ai-chat-container {
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+        .ai-chat-messages {
+            flex: 1;
+            overflow-y: auto;
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+        .chat-msg {
+            max-width: 85%;
+            padding: 12px 16px;
+            border-radius: 16px;
+            font-size: 14px;
+            line-height: 1.6;
+            word-break: break-word;
+            animation: fadeInUp 0.3s ease;
+        }
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .chat-msg.ai {
+            background: linear-gradient(135deg, #f0f4ff 0%, #e8ecff 100%);
+            color: #1e293b;
+            align-self: flex-start;
+            border-bottom-left-radius: 4px;
+            border: 1px solid #d4daf0;
+        }
+        .chat-msg.user {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            align-self: flex-end;
+            border-bottom-right-radius: 4px;
+        }
+        .chat-msg.system {
+            background: #fff7ed;
+            color: #92400e;
+            align-self: center;
+            font-size: 12px;
+            padding: 6px 14px;
+            border: 1px solid #fed7aa;
+            border-radius: 20px;
+        }
+        .chat-msg.ai-section-tag {
+            background: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%);
+            color: #065f46;
+            align-self: center;
+            font-size: 12px;
+            padding: 6px 14px;
+            border: 1px solid #86efac;
+            border-radius: 20px;
+            font-weight: 600;
+        }
+        .ai-chat-input-area {
+            padding: 12px 16px;
+            border-top: 2px solid #e5e7eb;
+            display: flex;
+            gap: 8px;
+            background: white;
+        }
+        .ai-chat-input-area textarea {
+            flex: 1;
+            padding: 10px 14px;
+            border: 2px solid #e5e7eb;
+            border-radius: 12px;
+            font-size: 14px;
+            resize: none;
+            font-family: inherit;
+            line-height: 1.5;
+            min-height: 42px;
+            max-height: 120px;
+            transition: border-color 0.2s;
+        }
+        .ai-chat-input-area textarea:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+        .ai-chat-input-area textarea:disabled {
+            background: #f9fafb;
+            cursor: not-allowed;
+        }
+        .ai-send-btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            white-space: nowrap;
+        }
+        .ai-send-btn:hover:not(:disabled) {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+        }
+        .ai-send-btn:disabled {
+            background: #cbd5e1;
+            cursor: not-allowed;
+        }
+        .ai-start-panel {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100%;
+            gap: 20px;
+            padding: 40px;
+        }
+        .ai-start-panel .start-icon {
+            font-size: 64px;
+        }
+        .ai-start-panel .start-desc {
+            color: #6b7280;
+            font-size: 15px;
+            text-align: center;
+            line-height: 1.6;
+        }
+        .ai-left-column {
+            width: 280px;
+            min-width: 280px;
+        }
+        .ai-form-column {
+            flex: 1;
+            min-width: 300px;
+            background: #fafbfc;
+        }
+        .ai-progress-bar {
+            padding: 12px 16px;
+            background: #f0f4ff;
+            border-radius: 10px;
+            margin-bottom: 12px;
+            font-size: 13px;
+        }
+        .ai-progress-bar .progress-label {
+            color: #4b5563;
+            margin-bottom: 6px;
+            font-weight: 600;
+        }
+        .ai-progress-bar .progress-track {
+            height: 6px;
+            background: #e5e7eb;
+            border-radius: 3px;
+            overflow: hidden;
+        }
+        .ai-progress-bar .progress-fill {
+            height: 100%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 3px;
+            transition: width 0.5s ease;
+        }
+        .ai-section-status {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-top: 8px;
+        }
+        .ai-section-tag {
+            font-size: 11px;
+            padding: 2px 8px;
+            border-radius: 10px;
+            background: #e5e7eb;
+            color: #6b7280;
+        }
+        .ai-section-tag.active {
+            background: #bfdbfe;
+            color: #1e40af;
+        }
+        .ai-section-tag.done {
+            background: #bbf7d0;
+            color: #166534;
+        }
+    </style>
 </head>
 <body>
+    <!-- 顶部标题栏 -->
     <div class="header-bar">
-        <img src="image.png" class="header-logo" alt="logo" onerror="this.style.display='none'">
-        <h1 class="header-title">2026中国大学生计算机设计大赛人工智能赛道参赛作品</h1>
+        <img src="image.png" class="header-logo" alt="logo">
+        <h1 class="header-title">
+            <div class="title-main">智简聘：智能简历招聘一体化系统</div>
+            <div class="title-sub">2026中国大学生计算机设计大赛人工智能赛道参赛作品</div>
+            <div class="title-email">dwzzheng@outlook.com</div>
+        </h1>
+        <div class="mode-switcher" style="display: flex; justify-content: center; align-items: center; gap: 12px; position: relative;">
+            <button class="mode-btn active" id="modeResumeBtn" onclick="switchMode('resume')">简历解析</button>
+            <button class="mode-btn" id="modeAiBtn" onclick="switchMode('ai')">AI 生成简历</button>
+            <button class="mode-btn" id="modeScreenBtn" onclick="switchMode('screen')">简历筛选</button>
+            <button class="mode-btn" id="modeSettingsBtn" onclick="switchMode('settings')">⚙️ 设置</button>
+        </div>
     </div>
 
-    <div class="container">
+    <!-- 简历解析模式 -->
+    <div class="container" id="resumePage">
+        <!-- 左侧列 - 操作区 -->
         <div class="column left-column">
             <div class="column-header">📥 操作区</div>
             <div class="column-content">
-                <div class="api-config">
-                    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
-                        <span style="font-weight:600;font-size:13px;">API配置</span>
-                    </div>
-                    <div class="form-group" style="margin-bottom:8px;">
-                        <label style="font-size:12px;display:block;margin-bottom:4px;">Volcengine Ark API Key</label>
-                        <input type="password" id="apiKeyInput"
-                               placeholder="输入API Key (sk-...)"
-                               style="width:100%;padding:8px 10px;border:1px solid #d1d5db;border-radius:6px;font-size:12px;">
-                    </div>
-                    <div style="font-size:11px;color:#6b7280;">
-                        您的API Key仅在本地使用，不会被上传到任何服务器
-                    </div>
-                </div>
-
-                <hr style="margin:12px 0;border:none;border-top:1px dashed #e5e7eb;">
-
                 <div class="upload-area" id="uploadArea">
                     <div class="upload-icon">📄</div>
                     <div class="upload-text">点击或拖拽上传PDF文件</div>
                 </div>
-                <input type="file" id="fileInput" accept=".pdf,.txt,.md">
+                <input type="file" id="fileInput" accept=".pdf">
 
                 <div id="fileInfo" style="display: none;"></div>
                 <div id="statusArea"></div>
 
-                <button class="btn btn-primary" id="extractBtn" disabled>
-                    🔄 解析PDF (或粘贴Markdown)
+                <button class="btn btn-primary" id="convertBtn" disabled>
+                    🔄 转换为 Markdown
                 </button>
                 <button class="btn btn-success" id="formatBtn" disabled>
                     📋 生成简历表单
+                </button>
+                <button class="btn btn-warning" id="parseTimeBtn" disabled>
+                    ⏰ 专门解析时间字段
                 </button>
                 <button class="btn btn-secondary" id="clearBtn" disabled>
                     🔃 清空
                 </button>
 
-                <hr>
-
-                <div class="template-section">
-                    <div class="template-section-header">
-                        <h3>⚙️ 简历模板管理</h3>
-                        <button class="btn btn-small btn-primary" id="addSectionBtn">+ 添加部分</button>
-                    </div>
-                    <div id="templateContainer"></div>
-                </div>
             </div>
         </div>
 
+        <!-- 中间列 - PDF预览 -->
         <div class="column center-column">
-            <div class="column-header">📑 PDF / Markdown</div>
+            <div class="column-header">📑 PDF 预览</div>
             <div class="column-content">
                 <div class="pdf-container" id="pdfContainer">
                     <div class="pdf-placeholder">
                         <div>📑</div>
-                        <div>请先上传文件或粘贴Markdown</div>
+                        <div>请先上传 PDF 文件</div>
                     </div>
                 </div>
             </div>
         </div>
 
+        <!-- 第三列 - Markdown结果 -->
         <div class="column right-column">
-            <div class="column-header">📝 Markdown (可编辑)</div>
+            <div class="column-header">📝 Markdown 结果</div>
             <div class="column-content" id="markdownContainer">
                 <div class="markdown-placeholder">
-                    转换后的Markdown将显示在这里
+                    转换后的 Markdown 将显示在这里
                 </div>
             </div>
         </div>
 
+        <!-- 第四列 - 简历表单 -->
         <div class="column right-column" style="background: #fafbfc;">
             <div class="column-header">
                 📋 简历表单
@@ -99,7 +1077,601 @@
             </div>
         </div>
     </div>
+    <!-- 简历解析模式 END -->
 
+    <!-- AI生成简历模式 -->
+    <div class="container" id="aiPage" style="display:none;">
+        <!-- 左侧 - 配置区 -->
+        <div class="column ai-left-column">
+            <div class="column-header">⚙️ 配置</div>
+            <div class="column-content">
+                <div class="ai-progress-bar" id="aiProgressBar">
+                    <div class="progress-label">填写进度 <span id="aiProgressText">0%</span></div>
+                    <div class="progress-track"><div class="progress-fill" id="aiProgressFill" style="width:0%"></div></div>
+                    <div class="ai-section-status" id="aiSectionStatus"></div>
+                </div>
+
+                <button class="btn btn-primary" id="aiStartBtn">
+                    🚀 开始生成简历
+                </button>
+                <button class="btn btn-secondary" id="aiResetBtn" disabled>
+                    🔄 重新开始
+                </button>
+                <button class="btn btn-success" id="aiExportBtn" disabled>
+                    📥 导出简历
+                </button>
+
+            </div>
+        </div>
+
+        <!-- 中间 - 对话区 -->
+        <div class="column" style="flex:1;min-width:300px;">
+            <div class="column-header">💬 AI 对话</div>
+            <div class="column-content" style="padding:0;display:flex;flex-direction:column;">
+                <div class="ai-chat-messages" id="aiChatMessages">
+                    <div class="ai-start-panel" id="aiStartPanel">
+                        <div class="start-icon">🤖</div>
+                        <div class="start-desc">点击「开始生成简历」，AI 将通过对话方式引导你逐步完善简历内容</div>
+                    </div>
+                </div>
+                <div class="ai-chat-input-area" id="aiChatInputArea" style="display:none;">
+                    <textarea id="aiChatInput" placeholder="输入你的回答..." rows="1" disabled></textarea>
+                    <button class="ai-send-btn" id="aiSendBtn" disabled>发送</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 右侧 - 简历表单 -->
+        <div class="column ai-form-column">
+            <div class="column-header">
+                📋 简历预览
+            </div>
+            <div class="column-content form-container" id="aiFormContainer">
+                <div class="markdown-placeholder">
+                    AI 对话中会实时填充简历信息
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- AI生成简历模式 END -->
+
+    <!-- 简历筛选模式 -->
+    <div class="container" id="screenPage" style="display:none;">
+        <!-- 左侧：岗位要求 & 上传 & 模板 -->
+        <div class="column" style="flex:0 0 340px; min-width:300px;">
+            <div class="column-header">📋 操作区</div>
+            <div class="column-content" style="padding:12px;">
+                <!-- 岗位要求 -->
+                <div style="margin-bottom:10px;">
+                    <label style="font-size:12px;font-weight:600;color:#333;">岗位名称</label>
+                    <input type="text" id="screenJobTitle" placeholder="如：前端开发工程师" style="width:100%;padding:6px 8px;border:1px solid #d1d5db;border-radius:6px;font-size:13px;margin-top:4px;">
+                </div>
+                <div style="margin-bottom:10px;">
+                    <label style="font-size:12px;font-weight:600;color:#333;">岗位描述 & 任职要求</label>
+                    <textarea id="screenJobDesc" rows="4" placeholder="岗位职责、技能要求、学历、经验、薪资..." style="width:100%;padding:6px 8px;border:1px solid #d1d5db;border-radius:6px;font-size:13px;margin-top:4px;resize:vertical;"></textarea>
+                </div>
+
+                <!-- 上传区 -->
+                <div style="margin-bottom:10px;">
+                    <label style="font-size:12px;font-weight:600;color:#333;">上传简历（支持多选）</label>
+                    <div class="upload-area" id="screenUploadArea" style="margin-top:4px;padding:16px;">
+                        <input type="file" id="screenFileInput" accept=".pdf" multiple style="position:absolute;opacity:0;width:100%;height:100%;top:0;left:0;cursor:pointer;">
+                        <div class="upload-icon">📄📄📄</div>
+                        <div class="upload-text">点击或拖拽上传多个PDF简历</div>
+                    </div>
+                </div>
+                <div id="screenFileList" style="max-height:120px;overflow-y:auto;font-size:12px;color:#555;margin-bottom:8px;"></div>
+
+                <!-- 步骤进度 -->
+                <div id="screenSteps" style="margin-bottom:8px;display:none;">
+                    <div style="font-size:12px;font-weight:600;color:#333;margin-bottom:6px;">处理进度</div>
+                    <div id="screenStepList" style="max-height:160px;overflow-y:auto;"></div>
+                </div>
+
+                <button id="startScreenBtn" class="btn btn-primary" style="width:100%;padding:10px;" disabled>🚀 开始筛选</button>
+            </div>
+        </div>
+
+        <!-- 中间：处理日志 & 候选人排行 -->
+        <div class="column" style="flex:1;min-width:350px;">
+            <div class="column-header">🏆 候选人排行</div>
+            <div class="column-content" id="screenRankList" style="padding:12px;overflow-y:auto;">
+                <div style="text-align:center;color:#999;padding:60px 20px;">
+                    <div style="font-size:40px;margin-bottom:12px;">📋</div>
+                    <div>上传简历并填写岗位要求后，点击「开始筛选」</div>
+                    <div style="font-size:12px;margin-top:8px;">AI 将逐个分析候选人并生成排行</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 右侧：候选人详情 -->
+        <div class="column" style="flex:0 0 420px; min-width:350px;">
+            <div class="column-header">📄 候选人详情</div>
+            <div class="column-content" id="screenDetail" style="padding:12px;overflow-y:auto;">
+                <div style="text-align:center;color:#999;padding:60px 20px;">
+                    <div style="font-size:40px;margin-bottom:12px;">👤</div>
+                    <div>点击左侧候选人查看详情</div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- 简历筛选模式 END -->
+
+    <!-- 设置页面 -->
+    <div class="container" id="settingsPage" style="display:none;">
+        <!-- 左侧 - LLM 设置 -->
+        <div class="column" style="flex: 1; min-width: 360px;">
+            <div class="column-header">🤖 LLM 模型设置</div>
+            <div class="column-content" style="padding: 24px;">
+                <div style="margin-bottom: 16px;">
+                    <p style="font-size: 12px; color: #666; margin-bottom: 16px;">配置大模型 API，用于简历格式化和 AI 对话。所有三个模式共用同一套配置。</p>
+                </div>
+
+                <div style="margin-bottom: 20px;">
+                    <label style="display: block; font-size: 14px; font-weight: 600; color: #333; margin-bottom: 6px;">预设模型</label>
+                    <select id="presetSelect" style="width: 100%; padding: 10px 12px; border: 1px solid #d1d5db; border-radius: 8px; font-size: 14px; background: #fff; cursor: pointer;">
+                        <option value="">-- 自定义 --</option>
+                        <option value="deepseek">DeepSeek (https://api.deepseek.com)</option>
+                        <option value="openai">OpenAI (https://api.openai.com)</option>
+                        <option value="qwen">通义千问 (https://dashscope.aliyuncs.com)</option>
+                        <option value="glm">智谱 GLM (https://open.bigmodel.cn)</option>
+                        <option value="doubao">豆包 (https://ark.cn-beijing.volces.com)</option>
+                    </select>
+                </div>
+
+                <div style="margin-bottom: 20px;">
+                    <label style="display: block; font-size: 14px; font-weight: 600; color: #333; margin-bottom: 6px;">API Endpoint</label>
+                    <input type="text" id="endpointInput" placeholder="https://api.example.com/v1/chat/completions"
+                        style="width: 100%; padding: 10px 12px; border: 1px solid #d1d5db; border-radius: 8px; font-size: 14px;">
+                </div>
+
+                <div style="margin-bottom: 20px;">
+                    <label style="display: block; font-size: 14px; font-weight: 600; color: #333; margin-bottom: 6px;">API Key</label>
+                    <input type="password" id="apiKeyInput" placeholder="sk-..."
+                        style="width: 100%; padding: 10px 12px; border: 1px solid #d1d5db; border-radius: 8px; font-size: 14px;">
+                </div>
+
+                <div style="margin-bottom: 20px;">
+                    <label style="display: block; font-size: 14px; font-weight: 600; color: #333; margin-bottom: 6px;">Model</label>
+                    <input type="text" id="modelInput" placeholder="例如: deepseek-chat"
+                        style="width: 100%; padding: 10px 12px; border: 1px solid #d1d5db; border-radius: 8px; font-size: 14px;">
+                </div>
+
+                <div style="display: flex; gap: 12px; margin-top: 24px;">
+                    <button id="saveSettings" class="btn btn-primary" style="padding: 10px 20px; font-size: 14px;">💾 保存配置</button>
+                    <button id="restoreDefaults" class="btn btn-secondary" style="padding: 10px 20px; font-size: 14px;">🔄 恢复默认</button>
+                </div>
+
+                <div id="settingsMsg" style="margin-top: 12px; font-size: 14px;"></div>
+            </div>
+        </div>
+
+        <!-- 中间 - MinerU PDF 解析服务设置 -->
+        <div class="column" style="flex: 1; min-width: 360px;">
+            <div class="column-header">📄 PDF 解析服务设置</div>
+            <div class="column-content" style="padding: 24px;">
+                <div style="margin-bottom: 16px;">
+                    <p style="font-size: 12px; color: #666; margin-bottom: 16px;">配置 MinerU 解析服务 API。v4 接口支持图片提取，未配置时自动回退到 v1 接口（仅文本）。</p>
+                    <div id="mineruStatus" style="padding: 8px 12px; border-radius: 6px; font-size: 12px; margin-bottom: 12px;"></div>
+                </div>
+
+                <div style="margin-bottom: 20px;">
+                    <label style="display: block; font-size: 14px; font-weight: 600; color: #333; margin-bottom: 6px;">预设</label>
+                    <select id="mineruPresetSelect" style="width: 100%; padding: 10px 12px; border: 1px solid #d1d5db; border-radius: 8px; font-size: 14px; background: #fff; cursor: pointer;">
+                        <option value="">-- 自定义 --</option>
+                        <option value="mineru_official">MinerU 官方 (mineru.net)</option>
+                    </select>
+                </div>
+
+                <div style="margin-bottom: 20px;">
+                    <label style="display: block; font-size: 14px; font-weight: 600; color: #333; margin-bottom: 6px;">API Base URL</label>
+                    <input type="text" id="mineruBaseUrlInput" placeholder="https://mineru.net/api/v4"
+                        style="width: 100%; padding: 10px 12px; border: 1px solid #d1d5db; border-radius: 8px; font-size: 14px;">
+                </div>
+
+                <div style="margin-bottom: 20px;">
+                    <label style="display: block; font-size: 14px; font-weight: 600; color: #333; margin-bottom: 6px;">API Token</label>
+                    <input type="text" id="mineruTokenInput" placeholder="MinerU API Token"
+                        style="width: 100%; padding: 10px 12px; border: 1px solid #d1d5db; border-radius: 8px; font-size: 14px;">
+                </div>
+
+                <div style="margin-bottom: 20px;">
+                    <label style="display: block; font-size: 14px; font-weight: 600; color: #333; margin-bottom: 6px;">提取模式</label>
+                    <div style="display: flex; gap: 8px;">
+                        <button id="modeTextBtn" class="btn btn-secondary" onclick="setMineruMode('v1')" style="flex:1; padding: 10px; font-size: 13px; border-radius: 8px; cursor: pointer; border: 2px solid #d1d5db; background: #fff; color: #333;">
+                            📝 纯文本模式
+                        </button>
+                        <button id="modeImageBtn" class="btn btn-primary" onclick="setMineruMode('v4')" style="flex:1; padding: 10px; font-size: 13px; border-radius: 8px; cursor: pointer; border: 2px solid #667eea; background: #667eea; color: #fff;">
+                            🖼️ 图文模式
+                        </button>
+                    </div>
+                    <p id="modeDesc" style="font-size: 11px; color: #888; margin-top: 6px;">使用 v4 接口，支持提取图片并下载 zip 结果包</p>
+                </div>
+
+                <div style="display: flex; gap: 12px; margin-top: 24px;">
+                    <button id="saveMineruSettings" class="btn btn-primary" style="padding: 10px 20px; font-size: 14px;">💾 保存</button>
+                </div>
+
+                <div id="mineruSettingsMsg" style="margin-top: 12px; font-size: 14px;"></div>
+            </div>
+        </div>
+
+        <!-- 右侧 - 简历模板管理 -->
+        <div class="column" style="flex: 1.5; min-width: 400px;">
+            <div class="column-header">
+                📋 简历模板管理
+                <button class="btn btn-small btn-primary" id="addSectionBtn" style="padding: 6px 14px; font-size: 12px;">+ 添加部分</button>
+            </div>
+            <div class="column-content" id="settingsTemplateContainer" style="padding: 16px; overflow-y: auto;">
+                <div style="text-align: center; color: #999; padding: 40px 20px;">
+                    <div style="font-size: 40px; margin-bottom: 12px;">📋</div>
+                    <div>模板加载中...</div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- 设置页面 END -->
+
+    <!-- ===== 简历筛选模式脚本 ===== -->
+    <script>
+    (function() {
+        var uploadedFiles = [];
+        var parsedResumes = [];
+        var rankedCandidates = [];
+        var screenResumeTemplate = null;
+
+        var jobTitleInput = document.getElementById('screenJobTitle');
+        var jobDescInput = document.getElementById('screenJobDesc');
+        var fileInput = document.getElementById('screenFileInput');
+        var fileList = document.getElementById('screenFileList');
+        var startBtn = document.getElementById('startScreenBtn');
+        var rankList = document.getElementById('screenRankList');
+        var detailDiv = document.getElementById('screenDetail');
+        var stepsDiv = document.getElementById('screenSteps');
+        var stepList = document.getElementById('screenStepList');
+
+        // 按钮状态：只需有文件即可点击
+        function updateStartBtn() {
+            startBtn.disabled = uploadedFiles.length === 0;
+            if (uploadedFiles.length > 0 && !jobDescInput.value.trim()) {
+                startBtn.title = '建议填写岗位描述以获得更准确的筛选结果';
+            } else {
+                startBtn.title = '';
+            }
+        }
+
+        jobDescInput.addEventListener('input', updateStartBtn);
+        jobTitleInput.addEventListener('input', updateStartBtn);
+
+        // 文件上传（file input 已覆盖在 upload-area 上方）
+        fileInput.addEventListener('change', function() {
+            if (fileInput.files && fileInput.files.length > 0) {
+                handleFiles(fileInput.files);
+            }
+            fileInput.value = '';
+        });
+
+        // 拖拽支持
+        var uploadArea = document.getElementById('screenUploadArea');
+        uploadArea.addEventListener('dragover', function(e) { e.preventDefault(); e.stopPropagation(); uploadArea.style.borderColor = '#007bff'; });
+        uploadArea.addEventListener('dragleave', function(e) { e.preventDefault(); e.stopPropagation(); uploadArea.style.borderColor = '#ccc'; });
+        uploadArea.addEventListener('drop', function(e) {
+            e.preventDefault(); e.stopPropagation();
+            uploadArea.style.borderColor = '#ccc';
+            handleFiles(e.dataTransfer.files);
+        });
+
+        function handleFiles(files) {
+            for (var i = 0; i < files.length; i++) {
+                if (files[i].type === 'application/pdf' || files[i].name.toLowerCase().endsWith('.pdf')) {
+                    uploadedFiles.push(files[i]);
+                }
+            }
+            renderFileList();
+            updateStartBtn();
+        }
+
+        function renderFileList() {
+            if (uploadedFiles.length === 0) {
+                fileList.innerHTML = '';
+                return;
+            }
+            fileList.innerHTML = uploadedFiles.map(function(f, i) {
+                return '<div style="padding:4px 8px;background:#f0f0f0;border-radius:4px;margin-bottom:3px;display:flex;justify-content:space-between;align-items:center;">' +
+                    '<span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:200px;">📄 ' + f.name + '</span>' +
+                    '<span style="color:#999;font-size:11px;flex-shrink:0;">' + (f.size / 1024).toFixed(1) + ' KB</span></div>';
+            }).join('');
+        }
+
+        // 步骤进度显示
+        function addStep(text, status) {
+            stepsDiv.style.display = 'block';
+            var icons = { pending: '⬜', running: '🔄', done: '✅', error: '❌' };
+            var id = 'step_' + Date.now() + '_' + Math.random().toString(36).substr(2, 4);
+            var div = document.createElement('div');
+            div.id = id;
+            div.style.cssText = 'padding:3px 6px;font-size:12px;margin-bottom:2px;border-radius:3px;' +
+                (status === 'running' ? 'background:#e3f2fd;color:#1565c0;' : status === 'done' ? 'color:#2e7d32;' : status === 'error' ? 'background:#ffebee;color:#c62828;' : 'color:#999;');
+            div.innerHTML = (icons[status] || '⬜') + ' ' + text;
+            stepList.appendChild(div);
+            stepList.scrollTop = stepList.scrollHeight;
+            return id;
+        }
+
+        function updateStep(id, text, status) {
+            var el = document.getElementById(id);
+            if (!el) return;
+            var icons = { pending: '⬜', running: '🔄', done: '✅', error: '❌' };
+            el.innerHTML = (icons[status] || '⬜') + ' ' + text;
+            el.style.cssText = 'padding:3px 6px;font-size:12px;margin-bottom:2px;border-radius:3px;' +
+                (status === 'running' ? 'background:#e3f2fd;color:#1565c0;' : status === 'done' ? 'color:#2e7d32;' : status === 'error' ? 'background:#ffebee;color:#c62828;' : 'color:#999;');
+            stepList.scrollTop = stepList.scrollHeight;
+        }
+
+        // ===== 简历模板加载（模板编辑已移至设置页面） =====
+        function loadScreenTemplate() {
+            fetch(getApiBaseUrl() + '/api/template').then(function(r) { return r.json(); }).then(function(res) {
+                if (res.success) {
+                    screenResumeTemplate = res.template;
+                }
+            }).catch(function() {});
+        }
+
+        // 获取API基础URL
+        function getApiBaseUrl() {
+            return window.location.port === '5176' ? 'http://localhost:3000' : '';
+        }
+
+        // 初始加载模板
+        loadScreenTemplate();
+
+        // ===== 开始筛选 =====
+        startBtn.addEventListener('click', async function() {
+            if (startBtn.disabled) return;
+            startBtn.disabled = true;
+            startBtn.innerText = '筛选中...';
+            parsedResumes = [];
+            rankedCandidates = [];
+            stepList.innerHTML = '';
+
+            var jobTitle = jobTitleInput.value.trim();
+            var jobDesc = jobDescInput.value.trim();
+            var fullJobReq = (jobTitle ? '【' + jobTitle + '】\n' : '') + jobDesc;
+            if (!fullJobReq) fullJobReq = '（未填写具体要求，请根据候选人综合素质评估）';
+
+            try {
+                for (var i = 0; i < uploadedFiles.length; i++) {
+                    var fname = uploadedFiles[i].name;
+                    var total = uploadedFiles.length;
+
+                    // Step 1: 上传PDF（服务端自动选择 v1/v4）
+                    var s1 = addStep('[' + (i + 1) + '/' + total + '] 上传: ' + fname, 'running');
+                    var formData = new FormData();
+                    formData.append('pdf', uploadedFiles[i]);
+                    var uploadResp = await fetch(getApiBaseUrl() + '/upload', { method: 'POST', body: formData });
+                    
+                    if (!uploadResp.ok) {
+                        var uploadErrorText = await uploadResp.text();
+                        updateStep(s1, '[' + (i + 1) + '/' + total + '] 上传失败: ' + fname, 'error');
+                        throw new Error('上传失败 (' + uploadResp.status + '): ' + uploadErrorText);
+                    }
+                    
+                    var uploadData = await uploadResp.json();
+                    if (!uploadData || !uploadData.success) {
+                        updateStep(s1, '[' + (i + 1) + '/' + total + '] 上传失败: ' + fname, 'error');
+                        throw new Error('上传失败: ' + (uploadData && uploadData.error ? uploadData.error : '未知错误'));
+                    }
+                    var modeLabel = uploadData.useV4 ? '图文' : '纯文本';
+                    updateStep(s1, '[' + (i + 1) + '/' + total + '] 上传完成 (' + modeLabel + '): ' + fname, 'done');
+
+                    // Step 2: MinerU解析
+                    var s2 = addStep('[' + (i + 1) + '/' + total + '] MinerU解析: ' + fname, 'running');
+                    var convertBody = {};
+                    if (uploadData.batchId) convertBody.batchId = uploadData.batchId;
+                    if (uploadData.taskId) convertBody.taskId = uploadData.taskId;
+                    convertBody.useV4 = uploadData.useV4;
+
+                    var convertResp = await fetch(getApiBaseUrl() + '/convert', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(convertBody)
+                    });
+                    
+                    // 检查响应状态
+                    if (!convertResp.ok) {
+                        var errorText = await convertResp.text();
+                        updateStep(s2, '[' + (i + 1) + '/' + total + '] 解析失败: ' + fname, 'error');
+                        throw new Error('解析失败 (' + convertResp.status + '): ' + errorText);
+                    }
+                    
+                    var convertData = await convertResp.json();
+                    if (!convertData || !convertData.success) {
+                        updateStep(s2, '[' + (i + 1) + '/' + total + '] 解析失败: ' + fname, 'error');
+                        throw new Error('解析失败: ' + (convertData && convertData.error ? convertData.error : '未知错误'));
+                    }
+                    updateStep(s2, '[' + (i + 1) + '/' + total + '] MinerU解析完成: ' + fname, 'done');
+
+                    // Step 3: LLM格式化
+                    var s3 = addStep('[' + (i + 1) + '/' + total + '] LLM格式化: ' + fname, 'running');
+                    var formatBody = { markdown: convertData.markdown };
+                    if (screenResumeTemplate) formatBody.template = screenResumeTemplate;
+                    var formatResp = await fetch(getApiBaseUrl() + '/api/format', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(formatBody)
+                    });
+                    
+                    if (!formatResp.ok) {
+                        var formatErrorText = await formatResp.text();
+                        updateStep(s3, '[' + (i + 1) + '/' + total + '] 格式化失败: ' + fname, 'error');
+                        throw new Error('格式化失败 (' + formatResp.status + '): ' + formatErrorText);
+                    }
+                    
+                    var formatData = await formatResp.json();
+                    if (!formatData || !formatData.success) {
+                        updateStep(s3, '[' + (i + 1) + '/' + total + '] 格式化失败: ' + fname, 'error');
+                        throw new Error('格式化失败: ' + (formatData && formatData.error ? formatData.error : '未知错误'));
+                    }
+                    updateStep(s3, '[' + (i + 1) + '/' + total + '] LLM格式化完成: ' + fname, 'done');
+
+                    parsedResumes.push({
+                        fileName: fname,
+                        markdown: convertData.markdown,
+                        formData: formatData.formData,
+                        rawOutput: formatData.rawOutput || ''
+                    });
+                }
+
+                // Step 4: 逐个AI评分
+                for (var j = 0; j < parsedResumes.length; j++) {
+                    var s4 = addStep('AI评分: ' + parsedResumes[j].fileName, 'running');
+                    var scoreResp = await fetch(getApiBaseUrl() + '/api/screen/score-one', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            jobRequirements: fullJobReq,
+                            candidateResume: parsedResumes[j].markdown,
+                            candidateFormData: parsedResumes[j].formData,
+                            index: j,
+                            fileName: parsedResumes[j].fileName
+                        })
+                    });
+                    var scoreData = await scoreResp.json();
+                    if (scoreData.success) {
+                        rankedCandidates.push(scoreData.score);
+                        updateStep(s4, 'AI评分完成: ' + (scoreData.score.name || parsedResumes[j].fileName) + ' (' + scoreData.score.overall_score + '分)', 'done');
+                        renderRankList();
+                    } else {
+                        updateStep(s4, 'AI评分失败: ' + parsedResumes[j].fileName, 'error');
+                        throw new Error('评分失败: ' + (scoreData.error || ''));
+                    }
+                }
+
+                // Step 5: 汇总排序
+                if (rankedCandidates.length > 1) {
+                    var s5 = addStep('汇总排序: 对比 ' + rankedCandidates.length + ' 位候选人...', 'running');
+                    var rankResp = await fetch(getApiBaseUrl() + '/api/screen/rank-all', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ jobRequirements: fullJobReq, candidates: rankedCandidates })
+                    });
+                    var rankData = await rankResp.json();
+                    if (rankData.success) {
+                        rankedCandidates = rankData.ranking;
+                        renderRankList();
+                    }
+                    updateStep(s5, '汇总排序完成', 'done');
+                }
+
+                addStep('✅ 筛选完成！共分析 ' + rankedCandidates.length + ' 位候选人', 'done');
+            } catch (error) {
+                addStep('❌ 筛选出错: ' + error.message, 'error');
+            }
+            startBtn.disabled = false;
+            startBtn.innerText = '🚀 开始筛选';
+        });
+
+        // 渲染排行榜
+        var medals = ['🥇', '🥈', '🥉'];
+        function renderRankList() {
+            if (rankedCandidates.length === 0) return;
+            rankList.innerHTML = rankedCandidates.map(function(c, i) {
+                var medal = i < 3 ? medals[i] : '<span style="display:inline-block;width:24px;text-align:center;color:#999;">' + (i + 1) + '</span>';
+                var scoreColor = c.overall_score >= 80 ? '#28a745' : c.overall_score >= 60 ? '#ffc107' : '#dc3545';
+                return '<div onclick="window._screenShowDetail(' + i + ')" style="padding:12px;margin-bottom:8px;background:#fff;border-radius:8px;border:2px solid ' +
+                    (i === 0 ? '#ffd700' : '#e8ecf0') + ';cursor:pointer;transition:all 0.2s;' +
+                    (i === 0 ? 'box-shadow:0 2px 8px rgba(255,215,0,0.3);' : '') + '">' +
+                    '<div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;">' +
+                    '<span style="font-size:20px;">' + medal + '</span>' +
+                    '<span style="font-weight:700;font-size:15px;flex:1;">' + (c.name || '候选人 ' + (i + 1)) + '</span>' +
+                    '<span style="background:' + scoreColor + ';color:#fff;padding:2px 10px;border-radius:12px;font-size:13px;font-weight:600;">' + (c.overall_score || 0) + '分</span>' +
+                    '</div>' +
+                    '<div style="font-size:12px;color:#666;">匹配度: ' + (c.match_score || 0) + '% | ' + (c.fileName || '') + '</div>' +
+                    (c.reason ? '<div style="font-size:12px;color:#333;margin-top:4px;border-top:1px solid #f0f0f0;padding-top:4px;">💡 ' + c.reason + '</div>' : '') +
+                    '</div>';
+            }).join('');
+        }
+
+        // 候选人详情
+        window._screenShowDetail = function(idx) {
+            var c = rankedCandidates[idx];
+            if (!c) return;
+            var html = '<div style="margin-bottom:12px;">' +
+                '<h3 style="font-size:18px;margin-bottom:4px;">' + (idx < 3 ? medals[idx] : '#' + (idx + 1)) + ' ' + (c.name || '候选人 ' + (idx + 1)) + '</h3>' +
+                '<div style="font-size:12px;color:#999;">' + (c.fileName || '') + '</div></div>';
+
+            html += '<div style="display:flex;gap:12px;margin-bottom:12px;">';
+            html += '<div style="flex:1;padding:10px;background:linear-gradient(135deg,#667eea,#764ba2);border-radius:8px;color:#fff;text-align:center;">' +
+                '<div style="font-size:11px;opacity:0.8;">匹配度</div><div style="font-size:24px;font-weight:700;">' + (c.match_score || 0) + '%</div></div>';
+            html += '<div style="flex:1;padding:10px;background:linear-gradient(135deg,#f093fb,#f5576c);border-radius:8px;color:#fff;text-align:center;">' +
+                '<div style="font-size:11px;opacity:0.8;">综合评分</div><div style="font-size:24px;font-weight:700;">' + (c.overall_score || 0) + '</div></div>';
+            html += '</div>';
+
+            if (c.strengths && c.strengths.length) {
+                html += '<div style="margin-bottom:10px;"><div style="font-weight:600;color:#28a745;margin-bottom:4px;">✅ 优点</div><ul style="padding-left:18px;font-size:13px;color:#333;">';
+                c.strengths.forEach(function(s) { html += '<li>' + s + '</li>'; });
+                html += '</ul></div>';
+            }
+            if (c.weaknesses && c.weaknesses.length) {
+                html += '<div style="margin-bottom:10px;"><div style="font-weight:600;color:#dc3545;margin-bottom:4px;">❌ 不足</div><ul style="padding-left:18px;font-size:13px;color:#333;">';
+                c.weaknesses.forEach(function(w) { html += '<li>' + w + '</li>'; });
+                html += '</ul></div>';
+            }
+            if (c.reason) {
+                html += '<div style="margin-bottom:10px;"><div style="font-weight:600;color:#007bff;margin-bottom:4px;">💡 推荐理由</div>' +
+                    '<div style="font-size:13px;color:#333;background:#f8f9fa;padding:8px;border-radius:6px;">' + c.reason + '</div></div>';
+            }
+            if (c.final_comment) {
+                html += '<div style="margin-bottom:10px;"><div style="font-weight:600;color:#6f42c1;margin-bottom:4px;">📝 综合评语</div>' +
+                    '<div style="font-size:13px;color:#333;background:#f3e8ff;padding:8px;border-radius:6px;">' + c.final_comment + '</div></div>';
+            }
+
+            html += '<div style="margin-top:12px;">' +
+                '<button onclick="window._screenToggleResume(' + idx + ')" class="btn btn-primary" style="width:100%;padding:8px;font-size:13px;">📄 查看解析版简历</button></div>';
+            html += '<div id="screenResumeDetail_' + idx + '" style="display:none;margin-top:8px;max-height:400px;overflow-y:auto;font-size:12px;line-height:1.6;color:#444;white-space:pre-wrap;background:#fafafa;padding:12px;border-radius:6px;border:1px solid #eee;"></div>';
+            detailDiv.innerHTML = html;
+        };
+
+        // 展开/收起简历
+        window._screenToggleResume = function(idx) {
+            var el = document.getElementById('screenResumeDetail_' + idx);
+            if (!el) return;
+            if (el.style.display === 'none') {
+                var resume = parsedResumes[idx];
+                if (resume) {
+                    var text = '';
+                    if (resume.formData) {
+                        try {
+                            var fd = typeof resume.formData === 'string' ? JSON.parse(resume.formData) : resume.formData;
+                            for (var secId in fd) {
+                                var sec = fd[secId];
+                                if (!sec || !sec.data) continue;
+                                text += '## ' + (sec.name || secId) + '\n';
+                                if (Array.isArray(sec.data)) {
+                                    sec.data.forEach(function(item, i) {
+                                        text += '\n### 第' + (i + 1) + '段\n';
+                                        for (var k in item) { if (item[k]) text += '- **' + k + '**: ' + item[k] + '\n'; }
+                                    });
+                                } else {
+                                    for (var k2 in sec.data) { if (sec.data[k2]) text += '- **' + k2 + '**: ' + sec.data[k2] + '\n'; }
+                                }
+                                text += '\n';
+                            }
+                        } catch(e) { text = resume.markdown || ''; }
+                    } else {
+                        text = resume.markdown || '';
+                    }
+                    el.innerText = text;
+                }
+                el.style.display = 'block';
+            } else {
+                el.style.display = 'none';
+            }
+        };
+    })();
+    </script>
+
+    <!-- 编辑模态框 -->
     <div class="edit-modal" id="editModal">
         <div class="edit-modal-content">
             <h2 id="modalTitle">编辑</h2>
@@ -111,7 +1683,1587 @@
         </div>
     </div>
 
-    <script src="config.js"></script>
-    <script src="app.js"></script>
+    <!-- 简历解析模式的脚本 -->
+
+    <script>
+        let currentFile = null;
+        let currentFileUrl = null;
+        let taskId = null;
+        let batchId = null;
+        let useV2 = false;
+        let resumeTemplate = { sections: [] };
+        let currentFormData = null;
+        let currentEditType = null;
+        let currentEditIndex = null;
+        let currentEditFieldIndex = null;
+
+        const uploadArea = document.getElementById('uploadArea');
+        const fileInput = document.getElementById('fileInput');
+        const fileInfo = document.getElementById('fileInfo');
+        const statusArea = document.getElementById('statusArea');
+        const convertBtn = document.getElementById('convertBtn');
+        const formatBtn = document.getElementById('formatBtn');
+        const parseTimeBtn = document.getElementById('parseTimeBtn');
+        const clearBtn = document.getElementById('clearBtn');
+        const exportBtn = document.getElementById('exportBtn');
+        const pdfContainer = document.getElementById('pdfContainer');
+        const markdownContainer = document.getElementById('markdownContainer');
+        const formContainer = document.getElementById('formContainer');
+        const templateContainer = document.getElementById('settingsTemplateContainer');
+
+        uploadArea.addEventListener('click', () => fileInput.click());
+        uploadArea.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            uploadArea.classList.add('dragover');
+        });
+        uploadArea.addEventListener('dragleave', () => uploadArea.classList.remove('dragover'));
+        uploadArea.addEventListener('drop', (e) => {
+            e.preventDefault();
+            uploadArea.classList.remove('dragover');
+            if (e.dataTransfer.files.length > 0) handleFile(e.dataTransfer.files[0]);
+        });
+        fileInput.addEventListener('change', (e) => {
+            if (e.target.files.length > 0) handleFile(e.target.files[0]);
+        });
+
+        async function handleFile(file) {
+            if (file.type !== 'application/pdf') {
+                showStatus('请上传 PDF 文件！', 'error');
+                return;
+            }
+
+            currentFile = file;
+            currentFileUrl = URL.createObjectURL(file);
+
+            fileInfo.style.display = 'block';
+            fileInfo.className = 'file-info';
+            fileInfo.innerHTML = `<strong>📄 文件名：</strong>${file.name}<br><strong>📏 大小：</strong>${formatFileSize(file.size)}`;
+
+            pdfContainer.innerHTML = `<iframe src="${currentFileUrl}"></iframe>`;
+
+            showStatus('正在上传文件...', 'info');
+            try {
+                await uploadFile(file);
+                showStatus('✅ 文件已就绪，可以开始转换', 'info');
+                convertBtn.disabled = false;
+                clearBtn.disabled = false;
+            } catch (error) {
+                showStatus('❌ 文件上传失败: ' + error.message, 'error');
+            }
+        }
+
+        async function uploadFile(file) {
+            const formData = new FormData();
+            formData.append('pdf', file);
+
+            // 统一调用 /upload，服务端根据配置自动选择 v1 或 v4
+            const response = await fetch(getApiBaseUrl() + '/upload', { method: 'POST', body: formData });
+            const result = await response.json();
+            if (!result.success) throw new Error(result.error || '上传失败');
+
+            if (result.useV4) {
+                useV2 = true;
+                batchId = result.batchId;
+                taskId = null;
+                showStatus('✅ 文件已上传 (图文模式，支持图片提取)', 'info');
+            } else {
+                useV2 = false;
+                batchId = null;
+                taskId = result.taskId;
+                showStatus('✅ 文件已上传 (纯文本模式)', 'info');
+            }
+        }
+
+        function formatFileSize(bytes) {
+            if (bytes < 1024) return bytes + ' B';
+            if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(2) + ' KB';
+            return (bytes / (1024 * 1024)).toFixed(2) + ' MB';
+        }
+
+        function escapeHtml(text) {
+            const map = {
+                '&': '&amp;',
+                '<': '&lt;',
+                '>': '&gt;',
+                '"': '&quot;',
+                "'": '&#039;'
+            };
+            return text.replace(/[&<>"]/g, function(m) { return map[m]; });
+        }
+
+        function showStatus(message, type = 'info') {
+            statusArea.style.display = 'block';
+            statusArea.className = `status status-${type}`;
+            statusArea.textContent = message;
+        }
+
+        function hideStatus() {
+            statusArea.style.display = 'none';
+        }
+
+        convertBtn.addEventListener('click', async () => {
+            if (!taskId && !batchId) return;
+
+            convertBtn.disabled = true;
+            convertBtn.innerHTML = '<span class="loading"></span>正在转换...';
+
+            try {
+                showStatus('正在调用 API 转换...', 'info');
+
+                // 统一使用 /convert 接口，自动判断 v1 还是 v4
+                const body = {};
+                if (batchId) body.batchId = batchId;
+                if (taskId) body.taskId = taskId;
+                body.useV4 = useV2;
+
+                const response = await fetch(getApiBaseUrl() + '/convert', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(body)
+                });
+                
+                if (!response.ok) {
+                    const errorText = await response.text();
+                    throw new Error(`转换失败 (${response.status}): ${errorText}`);
+                }
+                
+                const result = await response.json();
+                if (result && result.success) {
+                    const modeText = result.mode === 'v4' ? '图文模式，已提取图片' : '纯文本模式';
+                    showStatus(`✅ 转换成功！（${modeText}）`, 'success');
+                    displayMarkdown(result.markdown, result.images || []);
+                } else {
+                    throw new Error((result && result.error) ? result.error : '转换失败');
+                }
+            } catch (error) {
+                console.error('转换错误:', error);
+                showStatus(`❌ 转换失败: ${error.message}`, 'error');
+            } finally {
+                convertBtn.disabled = false;
+                convertBtn.innerHTML = '🔄 转换为 Markdown';
+            }
+        });
+
+        function displayMarkdown(content, images) {
+            markdownContainer.innerHTML = '';
+            const textarea = document.createElement('textarea');
+            textarea.className = 'markdown-output';
+            textarea.value = content;
+            textarea.readOnly = false;
+            markdownContainer.appendChild(textarea);
+
+            // 显示提取的图片
+            if (images && images.length > 0) {
+                const imgSection = document.createElement('div');
+                imgSection.style.cssText = 'margin-top: 12px; padding: 12px; background: #f0f9ff; border: 1px solid #bae6fd; border-radius: 8px;';
+                imgSection.innerHTML = '<strong style="color:#0369a1;">📷 提取到的图片 (' + images.length + '张)</strong>';
+                images.forEach(function(img) {
+                    const imgEl = document.createElement('div');
+                    imgEl.style.cssText = 'margin-top: 8px;';
+                    imgEl.innerHTML = '<img src="' + img.url + '" style="max-width: 200px; max-height: 200px; border-radius: 6px; border: 1px solid #e5e7eb; cursor: pointer;" onclick="window.open(this.src, \'_blank\')">' +
+                        '<span style="margin-left: 8px; font-size: 11px; color: #666;">' + img.name + ' (' + (img.size / 1024).toFixed(1) + ' KB)</span>';
+                    imgSection.appendChild(imgEl);
+                });
+                markdownContainer.appendChild(imgSection);
+            }
+
+            formatBtn.disabled = false;
+        }
+
+        parseTimeBtn.addEventListener('click', async () => {
+            const markdownContent = markdownContainer.querySelector('.markdown-output')?.value;
+            if (!markdownContent) {
+                showStatus('请先转换PDF为Markdown', 'error');
+                return;
+            }
+            if (!currentFormData) {
+                showStatus('请先生成简历表单', 'error');
+                return;
+            }
+
+            parseTimeBtn.disabled = true;
+            parseTimeBtn.innerHTML = '<span class="loading"></span>解析时间中...';
+
+            try {
+                showStatus('正在专门解析时间字段...', 'info');
+                const response = await fetch('/api/parse-time', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        markdown: markdownContent,
+                        formData: currentFormData,
+                        template: resumeTemplate
+                    })
+                });
+
+                if (!response.ok) {
+                    const errorText = await response.text();
+                    throw new Error(`时间解析失败 (${response.status}): ${errorText}`);
+                }
+
+                const result = await response.json();
+
+                if (result && result.success) {
+                    showStatus('✅ 时间解析完成！', 'success');
+                    currentFormData = result.formData;
+                    displayForm(currentFormData);
+                } else {
+                    throw new Error((result && result.error) ? result.error : '时间解析失败');
+                }
+            } catch (error) {
+                console.error('时间解析错误:', error);
+                showStatus(`❌ 时间解析失败: ${error.message}`, 'error');
+            } finally {
+                parseTimeBtn.disabled = false;
+                parseTimeBtn.innerHTML = '⏰ 专门解析时间字段';
+            }
+        });
+
+        formatBtn.addEventListener('click', async () => {
+            const markdownContent = markdownContainer.querySelector('.markdown-output')?.value;
+            if (!markdownContent) {
+                showStatus('请先转换PDF为Markdown', 'error');
+                return;
+            }
+
+            formatBtn.disabled = true;
+            formatBtn.innerHTML = '<span class="loading"></span>生成表单中...';
+
+            try {
+                showStatus('正在调用大模型解析...', 'info');
+                const response = await fetch(getApiBaseUrl() + '/api/format', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        markdown: markdownContent,
+                        template: resumeTemplate
+                    })
+                });
+
+                if (!response.ok) {
+                    const errorText = await response.text();
+                    throw new Error(`生成失败 (${response.status}): ${errorText}`);
+                }
+
+                const result = await response.json();
+
+                if (result && result.success) {
+                    // 调试：显示原始输出
+                    console.log('LLM原始输出:', result.rawOutput);
+                    console.log('解析后的formData:', result.formData);
+
+                    showStatus('✅ 表单生成完成（查看控制台调试信息）', 'success');
+                    currentFormData = result.formData;
+                    parseTimeBtn.disabled = false;
+
+                    // 在Markdown列下方显示调试信息
+                    if (result.rawOutput) {
+                        const debugDiv = document.createElement('div');
+                        debugDiv.style.cssText = 'margin-top:10px;padding:10px;background:#fffbe6;border:1px solid #e6a23c;border-radius:8px;font-size:12px;max-height:200px;overflow:auto;';
+                        debugDiv.innerHTML = `<strong>🔍 LLM原始输出预览：</strong><pre style="margin-top:8px;white-space:pre-wrap;">${escapeHtml(result.rawOutput.substring(0, 1000))}...</pre>`;
+                        markdownContainer.appendChild(debugDiv);
+                    }
+
+                    displayForm(currentFormData);
+                    exportBtn.disabled = false;
+                } else {
+                    throw new Error((result && result.error) ? result.error : '生成失败');
+                }
+            } catch (error) {
+                console.error('生成失败:', error);
+                showStatus(`❌ 生成失败: ${error.message}`, 'error');
+            } finally {
+                formatBtn.disabled = false;
+                formatBtn.innerHTML = '📋 生成简历表单';
+            }
+        });
+
+        function displayForm(formData) {
+            formContainer.innerHTML = '';
+
+            for (const [sectionId, section] of Object.entries(formData)) {
+                const templateSection = resumeTemplate.sections.find(s => s.id === sectionId);
+                if (!templateSection || !templateSection.enabled) continue;
+
+                const sectionEl = document.createElement('div');
+                sectionEl.className = 'form-section';
+                sectionEl.dataset.sectionId = sectionId;
+
+                if (templateSection.allowMultiple) {
+                    // 多段经历
+                    const experiences = section.data || [];
+
+                    let experiencesHtml = experiences.map((exp, expIndex) => {
+                        let fieldsHtml = renderFields(templateSection.fields, exp);
+                        // 为润色按钮添加正确的sectionId和expIndex
+                        fieldsHtml = fieldsHtml.replace(/data-section-id=""/g, `data-section-id="${sectionId}"`);
+                        fieldsHtml = fieldsHtml.replace(/data-exp-index=""/g, `data-exp-index="${expIndex}"`);
+                        return `
+                            <div class="experience-card" data-exp-index="${expIndex}">
+                                <div class="experience-card-header">
+                                    <span class="experience-card-title">📝 ${templateSection.name} #${expIndex + 1}</span>
+                                    <button class="btn btn-danger btn-small" onclick="removeExperience('${sectionId}', ${expIndex})" style="margin:0;padding:4px 10px;">删除</button>
+                                </div>
+                                ${fieldsHtml}
+                            </div>
+                        `;
+                    }).join('');
+
+                    experiencesHtml += `
+                        <button class="add-experience-btn" onclick="addExperience('${sectionId}')">
+                            + 添加${templateSection.name}
+                        </button>
+                    `;
+
+                    sectionEl.innerHTML = `
+                        <div class="form-section-header">
+                            📋 ${templateSection.name}
+                            ${templateSection.description ? `<div class="form-section-desc">${templateSection.description}</div>` : ''}
+                        </div>
+                        <div class="form-section-body">
+                            ${experiencesHtml}
+                        </div>
+                    `;
+                } else {
+                    // 单段内容
+                    let fieldsHtml = renderFields(templateSection.fields, section.data || {});
+                    // 为润色按钮添加正确的sectionId
+                    fieldsHtml = fieldsHtml.replace(/data-section-id=""/g, `data-section-id="${sectionId}"`);
+                    fieldsHtml = fieldsHtml.replace(/data-exp-index=""/g, 'data-exp-index="-1"');
+                    sectionEl.innerHTML = `
+                        <div class="form-section-header">
+                            📋 ${templateSection.name}
+                            ${templateSection.description ? `<div class="form-section-desc">${templateSection.description}</div>` : ''}
+                        </div>
+                        <div class="form-section-body">
+                            ${fieldsHtml}
+                        </div>
+                    `;
+                }
+
+                formContainer.appendChild(sectionEl);
+            }
+
+            // 绑定输入事件
+            bindFormEvents();
+        }
+
+        function renderFields(fields, data) {
+            let html = '';
+            for (const field of fields) {
+                const value = data[field.id] || '';
+                const isEmpty = !value || value.trim() === '';
+                const fieldClass = isEmpty && field.required ? 'form-field empty' : 'form-field';
+                const isDescription = field.type === 'textarea' || field.id.toLowerCase().includes('description');
+
+                html += `<div class="${fieldClass}" data-field-id="${field.id}">
+                    <label>
+                        ${field.label}
+                        ${field.required ? '<span class="required">*</span>' : ''}
+                    </label>`;
+
+                switch (field.type) {
+                    case 'textarea':
+                        html += `<textarea data-field-id="${field.id}" placeholder="${field.format || ''}">${value}</textarea>`;
+                        break;
+                    case 'date':
+                        // HTML date输入需要YYYY-MM-DD格式
+                        let dateValue = value;
+                        if (dateValue && dateValue.length === 7 && /^\d{4}-\d{2}$/.test(dateValue)) {
+                            dateValue += '-01';
+                        }
+                        html += `<input type="date" data-field-id="${field.id}" value="${dateValue}">`;
+                        break;
+                    case 'number':
+                        html += `<input type="number" data-field-id="${field.id}" value="${value}" placeholder="${field.format || ''}">`;
+                        break;
+                    case 'select':
+                        html += `<select data-field-id="${field.id}">
+                            <option value="">请选择</option>
+                            ${(field.options || []).map(opt => `<option value="${opt}" ${value === opt ? 'selected' : ''}>${opt}</option>`).join('')}
+                        </select>`;
+                        break;
+                    case 'radio':
+                        html += `<div class="radio-group">
+                            ${(field.options || []).map((opt, i) => `
+                                <label class="radio-option ${value === opt ? 'selected' : ''}">
+                                    <input type="radio" name="radio_${field.id}" value="${opt}" ${value === opt ? 'checked' : ''}>
+                                    ${opt}
+                                </label>
+                            `).join('')}
+                        </div>`;
+                        break;
+                    case 'checkbox':
+                        const selectedValues = (value || '').split(',').map(v => v.trim()).filter(v => v);
+                        html += `<div class="checkbox-group">
+                            ${(field.options || []).map((opt, i) => `
+                                <label class="checkbox-option ${selectedValues.includes(opt) ? 'selected' : ''}">
+                                    <input type="checkbox" value="${opt}" ${selectedValues.includes(opt) ? 'checked' : ''}>
+                                    ${opt}
+                                </label>
+                            `).join('')}
+                        </div>`;
+                        break;
+                    default:
+                        html += `<input type="text" data-field-id="${field.id}" value="${value}" placeholder="${field.format || ''}">`;
+                }
+
+                // 为描述性质字段添加润色按钮（始终显示，空值时禁用）
+                if (isDescription) {
+                    html += `
+                        <div style="margin-top:8px; display:flex; align-items:center; gap:8px;">
+                            <button class="btn btn-small btn-warning polish-btn"
+                                data-field-id="${field.id}"
+                                data-section-id=""
+                                data-exp-index=""
+                                ${!value.trim() ? 'disabled title="请先填入内容再润色"' : 'title="润色文本"'}>
+                                ✨ 润色
+                            </button>
+                            <span class="polish-result" data-field-id="${field.id}" style="font-size:12px; color:#10b981; display:none;"></span>
+                        </div>
+                    `;
+                }
+
+                if (isEmpty && field.required) {
+                    html += `<div class="field-hint warning">⚠️ 此项需要补充</div>`;
+                }
+
+                html += `</div>`;
+            }
+            return html;
+        }
+
+        function bindFormEvents() {
+            formContainer.querySelectorAll('input, textarea, select').forEach(input => {
+                input.addEventListener('input', (e) => {
+                    const fieldId = e.target.dataset.fieldId;
+                    if (!fieldId) return;
+                    updateFormValue(fieldId, e.target.value, e.target);
+                });
+            });
+
+            formContainer.querySelectorAll('.radio-option input').forEach(radio => {
+                radio.addEventListener('change', (e) => {
+                    const container = e.target.closest('.radio-group');
+                    container.querySelectorAll('.radio-option').forEach(opt => opt.classList.remove('selected'));
+                    e.target.closest('.radio-option').classList.add('selected');
+                });
+            });
+
+            formContainer.querySelectorAll('.checkbox-option input').forEach(checkbox => {
+                checkbox.addEventListener('change', (e) => {
+                    const optionEl = e.target.closest('.checkbox-option');
+                    if (e.target.checked) {
+                        optionEl.classList.add('selected');
+                    } else {
+                        optionEl.classList.remove('selected');
+                    }
+                });
+            });
+
+            // 绑定润色按钮事件
+            formContainer.querySelectorAll('.polish-btn').forEach(btn => {
+                btn.addEventListener('click', async (e) => {
+                    const button = e.target.closest('.polish-btn');
+                    const fieldId = button.dataset.fieldId;
+                    const sectionId = button.dataset.sectionId;
+                    const expIndex = parseInt(button.dataset.expIndex);
+
+                    await polishText(fieldId, sectionId, expIndex, button);
+                });
+            });
+
+            // 监听输入变化，动态启用/禁用润色按钮（支持 textarea、input、select）
+            formContainer.querySelectorAll('.form-field').forEach(field => {
+                const inputs = field.querySelectorAll('textarea[data-field-id], input[data-field-id], select[data-field-id]');
+                inputs.forEach(input => {
+                    const fieldId = input.dataset.fieldId;
+                    const polishBtn = field.querySelector(`.polish-btn[data-field-id="${fieldId}"]`);
+                    if (polishBtn) {
+                        const updatePolishBtn = () => {
+                            polishBtn.disabled = !input.value.trim();
+                            polishBtn.title = input.value.trim() ? '润色文本' : '请先填入内容再润色';
+                        };
+                        input.addEventListener('input', updatePolishBtn);
+                        updatePolishBtn();
+                    }
+                });
+            });
+        }
+
+        async function polishText(fieldId, sectionId, expIndex, button) {
+            let originalText = '';
+            let inputElement = null;
+
+            // 精确查找输入框：优先从按钮所在的 .form-field 内查找
+            const formField = button.closest('.form-field');
+            if (formField) {
+                inputElement = formField.querySelector('textarea[data-field-id="' + fieldId + '"]')
+                    || formField.querySelector('input[data-field-id="' + fieldId + '"]')
+                    || formField.querySelector('select[data-field-id="' + fieldId + '"]');
+            }
+            // Fallback：在整个表单容器中查找
+            if (!inputElement && formContainer) {
+                inputElement = formContainer.querySelector('textarea[data-field-id="' + fieldId + '"]')
+                    || formContainer.querySelector('input[data-field-id="' + fieldId + '"]')
+                    || formContainer.querySelector('select[data-field-id="' + fieldId + '"]');
+            }
+            if (!inputElement) {
+                alert('未找到对应的输入框');
+                return;
+            }
+
+            originalText = inputElement.value.trim();
+            if (!originalText) {
+                button.disabled = true;
+                return;
+            }
+
+            // 显示加载状态
+            const originalBtnHtml = button.innerHTML;
+            button.disabled = true;
+            button.innerHTML = '<span class="loading-spinner-small"></span> 润色中...';
+
+            // 隐藏之前的结果提示
+            const resultSpan = formField ? formField.querySelector('.polish-result') : null;
+            if (resultSpan) resultSpan.style.display = 'none';
+
+            try {
+                showStatus('✨ 正在润色文本...', 'info');
+
+                // 确保请求发送到正确的后端地址
+                const apiUrl = window.location.port === '5176' 
+                    ? 'http://localhost:3000/api/polish' 
+                    : '/api/polish';
+
+                const response = await fetch(apiUrl, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ text: originalText, fieldType: fieldId })
+                });
+
+                const result = await response.json();
+
+                if (result.success) {
+                    const polishedText = result.polishedText;
+
+                    // 更新 currentFormData
+                    if (expIndex >= 0 && !isNaN(expIndex)) {
+                        if (currentFormData && currentFormData[sectionId] && currentFormData[sectionId].data && currentFormData[sectionId].data[expIndex]) {
+                            currentFormData[sectionId].data[expIndex][fieldId] = polishedText;
+                        }
+                    } else {
+                        if (currentFormData && currentFormData[sectionId] && currentFormData[sectionId].data) {
+                            currentFormData[sectionId].data[fieldId] = polishedText;
+                        }
+                    }
+
+                    // 更新输入框
+                    if (inputElement) {
+                        inputElement.value = polishedText;
+                        // 触发 input 事件以同步表单状态（如移除 .empty 类）
+                        inputElement.dispatchEvent(new Event('input', { bubbles: true }));
+                    }
+
+                    // 在按钮旁显示内联反馈
+                    if (resultSpan) {
+                        if (polishedText.trim() === originalText.trim()) {
+                            resultSpan.textContent = '文本已是最优状态';
+                            resultSpan.style.color = '#6b7280';
+                        } else {
+                            resultSpan.textContent = '✅ 润色完成';
+                            resultSpan.style.color = '#10b981';
+                        }
+                        resultSpan.style.display = 'inline';
+                    }
+
+                    showStatus('✅ 润色完成！', 'success');
+                } else {
+                    throw new Error(result.error || '润色失败');
+                }
+            } catch (error) {
+                showStatus('❌ 润色失败: ' + error.message, 'error');
+                if (resultSpan) {
+                    resultSpan.textContent = '❌ 润色失败';
+                    resultSpan.style.color = '#ef4444';
+                    resultSpan.style.display = 'inline';
+                }
+            } finally {
+                button.disabled = false;
+                button.innerHTML = originalBtnHtml;
+            }
+        }
+
+        function updateFormValue(fieldId, value, element) {
+            const fieldEl = element.closest('.form-field');
+            if (!fieldEl) return;
+
+            const sectionEl = fieldEl.closest('.form-section') || fieldEl.closest('.experience-card');
+            if (!sectionEl) return;
+
+            const sectionId = sectionEl.closest('.form-section')?.dataset.sectionId;
+            if (!sectionId || !currentFormData || !currentFormData[sectionId]) return;
+
+            const templateSection = resumeTemplate.sections.find(s => s.id === sectionId);
+            const field = templateSection?.fields.find(f => f.id === fieldId);
+
+            if (fieldEl) {
+                if (!value || value.trim() === '') {
+                    fieldEl.classList.add('empty');
+                } else {
+                    fieldEl.classList.remove('empty');
+                }
+            }
+
+            if (currentFormData[sectionId].allowMultiple) {
+                const expIndex = sectionEl.dataset.expIndex;
+                if (currentFormData[sectionId].data && currentFormData[sectionId].data[expIndex]) {
+                    currentFormData[sectionId].data[expIndex][fieldId] = value;
+                }
+            } else {
+                if (currentFormData[sectionId].data) {
+                    currentFormData[sectionId].data[fieldId] = value;
+                }
+            }
+        }
+
+        window.addExperience = function(sectionId) {
+            if (!currentFormData || !currentFormData[sectionId]) return;
+
+            const templateSection = resumeTemplate.sections.find(s => s.id === sectionId);
+            if (!templateSection) return;
+
+            const newExp = {};
+            for (const field of templateSection.fields) {
+                newExp[field.id] = '';
+            }
+
+            if (!currentFormData[sectionId].data) {
+                currentFormData[sectionId].data = [];
+            }
+            currentFormData[sectionId].data.push(newExp);
+
+            displayForm(currentFormData);
+        };
+
+        window.removeExperience = function(sectionId, expIndex) {
+            if (!currentFormData || !currentFormData[sectionId] || !currentFormData[sectionId].data) return;
+
+            currentFormData[sectionId].data.splice(expIndex, 1);
+            displayForm(currentFormData);
+        };
+
+        // 导出功能
+        exportBtn.addEventListener('click', () => {
+            if (!currentFormData) return;
+
+            let markdown = '# 简历信息\n\n';
+
+            for (const [sectionId, section] of Object.entries(currentFormData)) {
+                const templateSection = resumeTemplate.sections.find(s => s.id === sectionId);
+                if (!templateSection || !templateSection.enabled) continue;
+
+                markdown += `## ${templateSection.name}\n\n`;
+                if (templateSection.description) {
+                    markdown += `> ${templateSection.description}\n\n`;
+                }
+
+                if (templateSection.allowMultiple) {
+                    const experiences = section.data || [];
+                    experiences.forEach((exp, expIndex) => {
+                        markdown += `### ${templateSection.name} #${expIndex + 1}\n\n`;
+                        for (const field of templateSection.fields) {
+                            const value = exp[field.id] || '[需补充]';
+                            markdown += `- **${field.label}**: ${value}\n`;
+                        }
+                        markdown += '\n';
+                    });
+                } else {
+                    const data = section.data || {};
+                    for (const field of templateSection.fields) {
+                        const value = data[field.id] || '[需补充]';
+                        markdown += `- **${field.label}**: ${value}\n`;
+                    }
+                    markdown += '\n';
+                }
+            }
+
+            const blob = new Blob([markdown], { type: 'text/markdown' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = '简历信息.md';
+            a.click();
+            URL.revokeObjectURL(url);
+        });
+
+        clearBtn.addEventListener('click', async () => {
+            if (currentFileUrl) URL.revokeObjectURL(currentFileUrl);
+
+            currentFile = null;
+            currentFileUrl = null;
+            taskId = null;
+            currentFormData = null;
+
+            fileInput.value = '';
+            fileInfo.style.display = 'none';
+            hideStatus();
+
+            pdfContainer.innerHTML = `
+                <div class="pdf-placeholder">
+                    <div>📑</div>
+                    <div>请先上传 PDF 文件</div>
+                </div>
+            `;
+
+            markdownContainer.innerHTML = `
+                <div class="markdown-placeholder">
+                    转换后的 Markdown 将显示在这里
+                </div>
+            `;
+
+            formContainer.innerHTML = `
+                <div class="markdown-placeholder">
+                    生成后的简历表单将显示在这里
+                </div>
+            `;
+
+            convertBtn.disabled = true;
+            formatBtn.disabled = true;
+            parseTimeBtn.disabled = true;
+            clearBtn.disabled = true;
+            exportBtn.disabled = true;
+        });
+
+        async function loadTemplate() {
+            try {
+                const response = await fetch(getApiBaseUrl() + '/api/template');
+                const result = await response.json();
+                if (result.success) {
+                    resumeTemplate = result.template;
+                    renderTemplate();
+                }
+            } catch (error) {
+                console.error('加载模板失败:', error);
+            }
+        }
+
+        async function saveTemplate() {
+            try {
+                await fetch(getApiBaseUrl() + '/api/template', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ template: resumeTemplate })
+                });
+            } catch (error) {
+                console.error('保存模板失败:', error);
+            }
+        }
+
+        function renderTemplate() {
+            templateContainer.innerHTML = '';
+
+            resumeTemplate.sections.forEach((section, index) => {
+                const sectionEl = document.createElement('div');
+                sectionEl.className = 'template-item';
+
+                sectionEl.innerHTML = `
+                    <div class="template-item-header">
+                        <div style="display: flex; align-items: center; gap: 10px;">
+                            <label class="toggle-switch">
+                                <input type="checkbox" ${section.enabled ? 'checked' : ''}
+                                    onchange="toggleSection(${index})">
+                                <span class="toggle-slider"></span>
+                            </label>
+                            <span class="template-item-name">
+                                ${section.name}
+                                ${section.allowMultiple ? '<span style="font-size:10px;color:#999;">(多段)</span>' : ''}
+                            </span>
+                        </div>
+                        <div class="template-item-controls">
+                            <button class="btn-warning" onclick="editSection(${index})">编辑</button>
+                            <button class="btn-primary" onclick="addField(${index})">+字段</button>
+                            <button class="btn-danger" onclick="deleteSection(${index})">删除</button>
+                        </div>
+                    </div>
+                    ${section.fields.map((field, fieldIndex) => `
+                        <div class="field-item">
+                            <span class="field-label">${field.label}</span>
+                            <span class="field-type">${field.type || 'text'}</span>
+                            <div class="field-controls">
+                                <button class="btn-warning" onclick="editField(${index}, ${fieldIndex})">编辑</button>
+                                <button class="btn-danger" onclick="deleteField(${index}, ${fieldIndex})">删除</button>
+                            </div>
+                        </div>
+                    `).join('')}
+                `;
+
+                templateContainer.appendChild(sectionEl);
+            });
+        }
+
+        document.getElementById('addSectionBtn').addEventListener('click', () => {
+            currentEditType = 'addSection';
+            currentEditIndex = null;
+            showEditModal('添加部分', `
+                <div class="form-group">
+                    <label>部分名称</label>
+                    <input type="text" id="editName" placeholder="例如：教育背景">
+                </div>
+                <div class="form-group">
+                    <label>描述（可选）</label>
+                    <textarea id="editDesc" placeholder="简单描述这个部分"></textarea>
+                </div>
+                <div class="form-group">
+                    <label>
+                        <input type="checkbox" id="editAllowMultiple"> 允许多段经历
+                    </label>
+                </div>
+            `, () => {
+                resumeTemplate.sections.push({
+                    id: 'sec_' + Date.now(),
+                    name: document.getElementById('editName').value,
+                    description: document.getElementById('editDesc').value,
+                    enabled: true,
+                    allowMultiple: document.getElementById('editAllowMultiple').checked,
+                    fields: []
+                });
+                saveTemplate();
+                renderTemplate();
+            });
+        });
+
+        window.editSection = function(index) {
+            currentEditType = 'editSection';
+            currentEditIndex = index;
+            const section = resumeTemplate.sections[index];
+            showEditModal('编辑部分', `
+                <div class="form-group">
+                    <label>部分名称</label>
+                    <input type="text" id="editName" value="${section.name}">
+                </div>
+                <div class="form-group">
+                    <label>描述（可选）</label>
+                    <textarea id="editDesc">${section.description || ''}</textarea>
+                </div>
+                <div class="form-group">
+                    <label>
+                        <input type="checkbox" id="editAllowMultiple" ${section.allowMultiple ? 'checked' : ''}> 允许多段经历
+                    </label>
+                </div>
+            `, () => {
+                resumeTemplate.sections[index].name = document.getElementById('editName').value;
+                resumeTemplate.sections[index].description = document.getElementById('editDesc').value;
+                resumeTemplate.sections[index].allowMultiple = document.getElementById('editAllowMultiple').checked;
+                saveTemplate();
+                renderTemplate();
+            });
+        };
+
+        window.toggleSection = function(index) {
+            resumeTemplate.sections[index].enabled = !resumeTemplate.sections[index].enabled;
+            saveTemplate();
+            renderTemplate();
+        };
+
+        window.deleteSection = function(index) {
+            if (confirm('确定要删除这个部分吗？')) {
+                resumeTemplate.sections.splice(index, 1);
+                saveTemplate();
+                renderTemplate();
+            }
+        };
+
+        window.addField = function(sectionIndex) {
+            currentEditType = 'addField';
+            currentEditIndex = sectionIndex;
+            showEditModal('添加字段', `
+                <div class="form-group">
+                    <label>字段名称</label>
+                    <input type="text" id="editName" placeholder="例如：姓名">
+                </div>
+                <div class="form-group">
+                    <label>字段类型</label>
+                    <select id="editType">
+                        <option value="text">文本</option>
+                        <option value="textarea">多行文本</option>
+                        <option value="number">数字</option>
+                        <option value="date">日期</option>
+                        <option value="select">下拉选择</option>
+                        <option value="radio">单选</option>
+                        <option value="checkbox">多选</option>
+                    </select>
+                </div>
+                <div class="form-group" id="optionsGroup" style="display:none;">
+                    <label>选项（每行一个）</label>
+                    <textarea id="editOptions" placeholder="选项1&#10;选项2&#10;选项3"></textarea>
+                </div>
+                <div class="form-group">
+                    <label>提示/格式（可选）</label>
+                    <input type="text" id="editFormat" placeholder="例如：YYYY-MM">
+                </div>
+                <div class="form-group">
+                    <label>
+                        <input type="checkbox" id="editRequired"> 必填项
+                    </label>
+                </div>
+            `, () => {
+                const type = document.getElementById('editType').value;
+                const optionsText = document.getElementById('editOptions').value;
+                const options = type === 'select' || type === 'radio' || type === 'checkbox'
+                    ? optionsText.split('\n').map(o => o.trim()).filter(o => o)
+                    : [];
+
+                resumeTemplate.sections[sectionIndex].fields.push({
+                    id: 'field_' + Date.now(),
+                    label: document.getElementById('editName').value,
+                    type: type,
+                    format: document.getElementById('editFormat').value || '',
+                    required: document.getElementById('editRequired').checked,
+                    options: options
+                });
+                saveTemplate();
+                renderTemplate();
+            });
+
+            // 显示/隐藏选项输入
+            setTimeout(() => {
+                const typeSelect = document.getElementById('editType');
+                const optionsGroup = document.getElementById('optionsGroup');
+                typeSelect.addEventListener('change', () => {
+                    const type = typeSelect.value;
+                    if (type === 'select' || type === 'radio' || type === 'checkbox') {
+                        optionsGroup.style.display = 'block';
+                    } else {
+                        optionsGroup.style.display = 'none';
+                    }
+                });
+            }, 100);
+        };
+
+        window.editField = function(sectionIndex, fieldIndex) {
+            currentEditType = 'editField';
+            currentEditIndex = sectionIndex;
+            currentEditFieldIndex = fieldIndex;
+            const field = resumeTemplate.sections[sectionIndex].fields[fieldIndex];
+            showEditModal('编辑字段', `
+                <div class="form-group">
+                    <label>字段名称</label>
+                    <input type="text" id="editName" value="${field.label}">
+                </div>
+                <div class="form-group">
+                    <label>字段类型</label>
+                    <select id="editType">
+                        <option value="text" ${field.type === 'text' ? 'selected' : ''}>文本</option>
+                        <option value="textarea" ${field.type === 'textarea' ? 'selected' : ''}>多行文本</option>
+                        <option value="number" ${field.type === 'number' ? 'selected' : ''}>数字</option>
+                        <option value="date" ${field.type === 'date' ? 'selected' : ''}>日期</option>
+                        <option value="select" ${field.type === 'select' ? 'selected' : ''}>下拉选择</option>
+                        <option value="radio" ${field.type === 'radio' ? 'selected' : ''}>单选</option>
+                        <option value="checkbox" ${field.type === 'checkbox' ? 'selected' : ''}>多选</option>
+                    </select>
+                </div>
+                <div class="form-group" id="optionsGroup" style="${(field.type === 'select' || field.type === 'radio' || field.type === 'checkbox') ? 'display:block' : 'display:none'};">
+                    <label>选项（每行一个）</label>
+                    <textarea id="editOptions">${(field.options || []).join('\\n')}</textarea>
+                </div>
+                <div class="form-group">
+                    <label>提示/格式（可选）</label>
+                    <input type="text" id="editFormat" value="${field.format || ''}">
+                </div>
+                <div class="form-group">
+                    <label>
+                        <input type="checkbox" id="editRequired" ${field.required ? 'checked' : ''}> 必填项
+                    </label>
+                </div>
+            `, () => {
+                const type = document.getElementById('editType').value;
+                const optionsText = document.getElementById('editOptions').value;
+                const options = type === 'select' || type === 'radio' || type === 'checkbox'
+                    ? optionsText.split('\n').map(o => o.trim()).filter(o => o)
+                    : [];
+
+                resumeTemplate.sections[sectionIndex].fields[fieldIndex].label = document.getElementById('editName').value;
+                resumeTemplate.sections[sectionIndex].fields[fieldIndex].type = type;
+                resumeTemplate.sections[sectionIndex].fields[fieldIndex].format = document.getElementById('editFormat').value || '';
+                resumeTemplate.sections[sectionIndex].fields[fieldIndex].required = document.getElementById('editRequired').checked;
+                resumeTemplate.sections[sectionIndex].fields[fieldIndex].options = options;
+                saveTemplate();
+                renderTemplate();
+            });
+
+            // 显示/隐藏选项输入
+            setTimeout(() => {
+                const typeSelect = document.getElementById('editType');
+                const optionsGroup = document.getElementById('optionsGroup');
+                typeSelect.addEventListener('change', () => {
+                    const type = typeSelect.value;
+                    if (type === 'select' || type === 'radio' || type === 'checkbox') {
+                        optionsGroup.style.display = 'block';
+                    } else {
+                        optionsGroup.style.display = 'none';
+                    }
+                });
+            }, 100);
+        };
+
+        window.deleteField = function(sectionIndex, fieldIndex) {
+            if (confirm('确定要删除这个字段吗？')) {
+                resumeTemplate.sections[sectionIndex].fields.splice(fieldIndex, 1);
+                saveTemplate();
+                renderTemplate();
+            }
+        };
+
+        function showEditModal(title, bodyHTML, onSave) {
+            document.getElementById('modalTitle').textContent = title;
+            document.getElementById('modalBody').innerHTML = bodyHTML;
+            document.getElementById('editModal').classList.add('active');
+
+            document.getElementById('saveModalBtn').onclick = () => {
+                onSave();
+                hideEditModal();
+            };
+            document.getElementById('cancelModalBtn').onclick = hideEditModal;
+        }
+
+        function hideEditModal() {
+            document.getElementById('editModal').classList.remove('active');
+        }
+
+        loadTemplate();
+</script>
+
+    <!-- ===== AI 生成简历模式的脚本 ===== -->
+    <script>
+        // ===== 模式切换 =====
+        function switchMode(mode) {
+            document.getElementById('resumePage').style.display = mode === 'resume' ? 'flex' : 'none';
+            document.getElementById('aiPage').style.display = mode === 'ai' ? 'flex' : 'none';
+            document.getElementById('screenPage').style.display = mode === 'screen' ? 'flex' : 'none';
+            document.getElementById('settingsPage').style.display = mode === 'settings' ? 'flex' : 'none';
+            document.getElementById('modeResumeBtn').classList.toggle('active', mode === 'resume');
+            document.getElementById('modeAiBtn').classList.toggle('active', mode === 'ai');
+            document.getElementById('modeScreenBtn').classList.toggle('active', mode === 'screen');
+            document.getElementById('modeSettingsBtn').classList.toggle('active', mode === 'settings');
+            if (mode === 'settings') {
+                renderTemplate();
+            }
+        }
+
+        // ===== AI 模式状态 =====
+        let aiSessionId = null;
+        let aiFormData = null;
+        let aiMessages = [];
+        let aiCurrentSectionIndex = 0;
+        let aiIsTyping = false;
+
+        // ===== AI 模式 DOM 引用 =====
+        const aiStartBtn = document.getElementById('aiStartBtn');
+        const aiResetBtn = document.getElementById('aiResetBtn');
+        const aiExportBtn = document.getElementById('aiExportBtn');
+        const aiChatMessages = document.getElementById('aiChatMessages');
+        const aiChatInput = document.getElementById('aiChatInput');
+        const aiSendBtn = document.getElementById('aiSendBtn');
+        const aiChatInputArea = document.getElementById('aiChatInputArea');
+        const aiStartPanel = document.getElementById('aiStartPanel');
+        const aiFormContainer = document.getElementById('aiFormContainer');
+
+        // ===== 聊天消息渲染 =====
+        function addChatMessage(content, type) {
+            if (aiStartPanel) aiStartPanel.style.display = 'none';
+            const div = document.createElement('div');
+            div.className = `chat-msg ${type}`;
+            div.innerHTML = content.replace(/\n/g, '<br>');
+            aiChatMessages.appendChild(div);
+            aiChatMessages.scrollTop = aiChatMessages.scrollHeight;
+        }
+
+        function addSectionTag(sectionName) {
+            const div = document.createElement('div');
+            div.className = 'chat-msg ai-section-tag';
+            div.textContent = '📋 ' + sectionName;
+            aiChatMessages.appendChild(div);
+            aiChatMessages.scrollTop = aiChatMessages.scrollHeight;
+        }
+
+        // ===== 进度更新 =====
+        function updateAiProgress() {
+            if (!aiFormData || !resumeTemplate.sections.length) return;
+            let total = 0, filled = 0;
+            const statusContainer = document.getElementById('aiSectionStatus');
+            statusContainer.innerHTML = '';
+
+            resumeTemplate.sections.forEach(section => {
+                if (!section.enabled) return;
+                const secData = aiFormData[section.id];
+                if (!secData) return;
+
+                let sectionFilled = 0, sectionTotal = 0;
+
+                if (section.allowMultiple) {
+                    const items = secData.data || [];
+                    sectionTotal = section.fields.length * Math.max(items.length, 1);
+                    items.forEach(item => {
+                        section.fields.forEach(f => {
+                            sectionTotal++;
+                            if (item[f.id] && item[f.id].trim()) sectionFilled++;
+                        });
+                    });
+                } else {
+                    section.fields.forEach(f => {
+                        total++;
+                        if (secData.data && secData.data[f.id] && secData.data[f.id].trim()) filled++;
+                    });
+                    total += section.fields.length;
+                    filled += sectionFilled;
+                }
+
+                const tag = document.createElement('span');
+                tag.className = 'ai-section-tag' + (sectionFilled > 0 && sectionFilled >= sectionTotal ? ' done' : sectionFilled > 0 ? ' active' : '');
+                tag.textContent = section.name;
+                statusContainer.appendChild(tag);
+            });
+
+            const pct = total > 0 ? Math.round(filled / total * 100) : 0;
+            document.getElementById('aiProgressText').textContent = pct + '%';
+            document.getElementById('aiProgressFill').style.width = pct + '%';
+        }
+
+        // ===== 初始化 AI 表单数据 =====
+        function initAiFormData() {
+            aiFormData = {};
+            resumeTemplate.sections.forEach(section => {
+                if (!section.enabled) return;
+                if (section.allowMultiple) {
+                    aiFormData[section.id] = { name: section.name, allowMultiple: true, data: [] };
+                } else {
+                    const data = {};
+                    section.fields.forEach(f => { data[f.id] = ''; });
+                    aiFormData[section.id] = { name: section.name, allowMultiple: false, data };
+                }
+            });
+        }
+
+        // ===== 渲染 AI 表单（按模板顺序，全部显示） =====
+        function renderAiForm() {
+            aiFormContainer.innerHTML = '';
+            if (!aiFormData) {
+                aiFormContainer.innerHTML = '<div class="markdown-placeholder">AI 对话中会实时填充简历信息</div>';
+                return;
+            }
+
+            // 按模板顺序渲染，保证和模板一致
+            resumeTemplate.sections.forEach(templateSection => {
+                if (!templateSection.enabled) return;
+
+                const sectionId = templateSection.id;
+                const section = aiFormData[sectionId];
+                if (!section) return;
+
+                const sectionEl = document.createElement('div');
+                sectionEl.className = 'form-section';
+                sectionEl.dataset.sectionId = sectionId;
+
+                if (templateSection.allowMultiple) {
+                    const experiences = section.data || [];
+                    let experiencesHtml = experiences.map((exp, expIndex) => {
+                        let fieldsHtml = renderFields(templateSection.fields, exp);
+                        return `
+                            <div class="experience-card" data-exp-index="${expIndex}">
+                                <div class="experience-card-header">
+                                    <span class="experience-card-title">📝 ${templateSection.name} #${expIndex + 1}</span>
+                                </div>
+                                ${fieldsHtml}
+                            </div>
+                        `;
+                    }).join('');
+
+                    if (experiences.length === 0) {
+                        experiencesHtml = '<div style="color:#9ca3af;font-size:13px;padding:8px 0;">等待填写...</div>';
+                    }
+
+                    sectionEl.innerHTML = `
+                        <div class="form-section-header">📋 ${templateSection.name}</div>
+                        <div class="form-section-body">${experiencesHtml}</div>
+                    `;
+                } else {
+                    const data = section.data || {};
+                    sectionEl.innerHTML = `
+                        <div class="form-section-header">📋 ${templateSection.name}</div>
+                        <div class="form-section-body">${renderFields(templateSection.fields, data)}</div>
+                    `;
+                }
+
+                aiFormContainer.appendChild(sectionEl);
+            });
+            updateAiProgress();
+        }
+
+        // ===== 开始 AI 会话 =====
+        aiStartBtn.addEventListener('click', async () => {
+            aiStartBtn.disabled = true;
+            initAiFormData();
+            aiMessages = [];
+            aiChatMessages.innerHTML = '';
+            aiCurrentSectionIndex = 0;
+            renderAiForm();
+
+            aiChatInputArea.style.display = 'flex';
+            addChatMessage('你好！我是 AI 简历助手，接下来我会通过对话帮你生成一份专业的简历。', 'ai');
+
+            try {
+                const response = await fetch('/api/ai-chat', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        action: 'start',
+                        template: resumeTemplate
+                    })
+                });
+                const result = await response.json();
+
+                if (result.success) {
+                    aiSessionId = result.sessionId;
+                    aiMessages = result.messages || [];
+                    if (result.updatedFormData) aiFormData = result.updatedFormData;
+                    renderAiForm();
+                    aiResetBtn.disabled = false;
+                    aiExportBtn.disabled = false;
+
+                    // 显示AI的第一条消息
+                    if (aiMessages.length > 0) {
+                        const lastMsg = aiMessages[aiMessages.length - 1];
+                        addSectionTag(result.currentSectionName || '');
+                        addChatMessage(lastMsg.content, 'ai');
+                    }
+                    enableAiInput(true);
+                } else {
+                    throw new Error(result.error || '启动失败');
+                }
+            } catch (error) {
+                addChatMessage('启动失败: ' + error.message, 'system');
+                aiStartBtn.disabled = false;
+            }
+        });
+
+        // ===== 发送消息 =====
+        aiSendBtn.addEventListener('click', sendAiMessage);
+        aiChatInput.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' && !e.shiftKey) {
+                e.preventDefault();
+                sendAiMessage();
+            }
+        });
+        aiChatInput.addEventListener('input', () => {
+            aiChatInput.style.height = 'auto';
+            aiChatInput.style.height = Math.min(aiChatInput.scrollHeight, 120) + 'px';
+        });
+
+        async function sendAiMessage() {
+            const text = aiChatInput.value.trim();
+            if (!text || aiIsTyping) return;
+
+            addChatMessage(text, 'user');
+            aiChatInput.value = '';
+            aiChatInput.style.height = 'auto';
+            enableAiInput(false);
+
+            try {
+                const response = await fetch('/api/ai-chat', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        action: 'chat',
+                        sessionId: aiSessionId,
+                        message: text,
+                        messages: aiMessages,
+                        template: resumeTemplate,
+                        currentFormData: aiFormData
+                    })
+                });
+                const result = await response.json();
+
+                if (result.success) {
+                    aiMessages = result.messages || aiMessages;
+                    if (result.updatedFormData) aiFormData = result.updatedFormData;
+                    renderAiForm();
+
+                    if (result.currentSectionName) {
+                        addSectionTag(result.currentSectionName);
+                    }
+
+                    if (result.completed) {
+                        addChatMessage(result.reply, 'ai');
+                        addChatMessage('所有信息已收集完毕！你可以检查右侧简历并导出。', 'system');
+                        enableAiInput(false);
+                    } else {
+                        addChatMessage(result.reply, 'ai');
+                        enableAiInput(true);
+                    }
+                } else {
+                    throw new Error(result.error || '对话失败');
+                }
+            } catch (error) {
+                addChatMessage('对话出错: ' + error.message, 'system');
+                enableAiInput(true);
+            }
+        }
+
+        function enableAiInput(enabled) {
+            aiChatInput.disabled = !enabled;
+            aiSendBtn.disabled = !enabled;
+            aiIsTyping = !enabled;
+            if (enabled) aiChatInput.focus();
+        }
+
+        // ===== 重置 AI 会话 =====
+        aiResetBtn.addEventListener('click', () => {
+            aiSessionId = null;
+            aiFormData = null;
+            aiMessages = [];
+            aiChatMessages.innerHTML = '';
+            if (aiStartPanel) {
+                aiStartPanel.style.display = 'flex';
+                aiChatMessages.appendChild(aiStartPanel);
+            }
+            aiChatInputArea.style.display = 'none';
+            aiFormContainer.innerHTML = '<div class="markdown-placeholder">AI 对话中会实时填充简历信息</div>';
+            aiStartBtn.disabled = false;
+            aiResetBtn.disabled = true;
+            aiExportBtn.disabled = true;
+            document.getElementById('aiProgressText').textContent = '0%';
+            document.getElementById('aiProgressFill').style.width = '0%';
+            document.getElementById('aiSectionStatus').innerHTML = '';
+        });
+
+        // ===== AI 导出 =====
+        aiExportBtn.addEventListener('click', () => {
+            if (!aiFormData) return;
+            let markdown = '# 简历信息\n\n';
+            for (const [sectionId, section] of Object.entries(aiFormData)) {
+                const templateSection = resumeTemplate.sections.find(s => s.id === sectionId);
+                if (!templateSection || !templateSection.enabled) continue;
+
+                const hasData = templateSection.allowMultiple
+                    ? (section.data || []).length > 0
+                    : templateSection.fields.some(f => section.data && section.data[f.id] && section.data[f.id].trim());
+                if (!hasData) continue;
+
+                markdown += `## ${templateSection.name}\n\n`;
+                if (templateSection.allowMultiple) {
+                    (section.data || []).forEach((exp, i) => {
+                        markdown += `### ${templateSection.name} #${i + 1}\n\n`;
+                        templateSection.fields.forEach(f => {
+                            const v = exp[f.id] || '';
+                            if (v.trim()) markdown += `- **${f.label}**: ${v}\n`;
+                        });
+                        markdown += '\n';
+                    });
+                } else {
+                    templateSection.fields.forEach(f => {
+                        const v = (section.data || {})[f.id] || '';
+                        if (v.trim()) markdown += `- **${f.label}**: ${v}\n`;
+                    });
+                    markdown += '\n';
+                }
+            }
+            const blob = new Blob([markdown], { type: 'text/markdown' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'AI生成简历.md';
+            a.click();
+            URL.revokeObjectURL(url);
+        });
+</script>
+
+<script>
+// ===== 设置页面逻辑（LLM 配置） =====
+(function() {
+    var btnSave = document.getElementById('saveSettings');
+    var btnRestore = document.getElementById('restoreDefaults');
+    var presetSelect = document.getElementById('presetSelect');
+    var endpointInput = document.getElementById('endpointInput');
+    var apiKeyInput = document.getElementById('apiKeyInput');
+    var modelInput = document.getElementById('modelInput');
+    var settingsMsg = document.getElementById('settingsMsg');
+
+    var PRESETS = {
+        deepseek: { endpoint: 'https://api.deepseek.com/v1/chat/completions', model: 'deepseek-chat' },
+        openai: { endpoint: 'https://api.openai.com/v1/chat/completions', model: 'gpt-3.5-turbo' },
+        qwen: { endpoint: 'https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions', model: 'qwen-turbo' },
+        glm: { endpoint: 'https://open.bigmodel.cn/api/paas/v4/chat/completions', model: 'glm-4-flash' },
+        doubao: { endpoint: 'https://ark.cn-beijing.volces.com/api/v3/chat/completions', model: 'doubao-pro-32k' }
+    };
+
+    function loadSettings() {
+        var cfg = {};
+        try { cfg = JSON.parse(localStorage.getItem('llm_config') || '{}'); } catch(e) {}
+        endpointInput.value = cfg.endpoint || '';
+        apiKeyInput.value = cfg.apiKey || '';
+        modelInput.value = cfg.model || '';
+        var preset = Object.keys(PRESETS).find(function(k) {
+            return PRESETS[k].endpoint === cfg.endpoint && PRESETS[k].model === cfg.model;
+        });
+        presetSelect.value = preset || '';
+    }
+
+    presetSelect.addEventListener('change', function(e) {
+        if (e.target.value && PRESETS[e.target.value]) {
+            endpointInput.value = PRESETS[e.target.value].endpoint;
+            modelInput.value = PRESETS[e.target.value].model;
+        }
+    });
+
+    btnSave.addEventListener('click', function() {
+        var endpoint = endpointInput.value.trim();
+        var apiKey = apiKeyInput.value.trim();
+        var model = modelInput.value.trim();
+        if (!endpoint || !model) {
+            settingsMsg.style.color = 'red';
+            settingsMsg.innerText = 'Endpoint 和 Model 不能为空';
+            return;
+        }
+        var cfg = { endpoint: endpoint, apiKey: apiKey, model: model };
+        localStorage.setItem('llm_config', JSON.stringify(cfg));
+        fetch('/api/config', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(cfg)
+        }).then(function(r) { return r.json(); }).then(function(data) {
+            if (data.success) {
+                settingsMsg.style.color = 'green';
+                settingsMsg.innerText = '保存成功！已写入服务端';
+            } else {
+                throw new Error(data.error || '保存失败');
+            }
+        }).catch(function(e) {
+            settingsMsg.style.color = 'orange';
+            settingsMsg.innerText = '本地已保存，服务端写入失败: ' + e.message;
+        });
+        if (typeof LLM_CONFIG !== 'undefined') {
+            LLM_CONFIG.endpoint = endpoint;
+            LLM_CONFIG.apiKey = apiKey;
+            LLM_CONFIG.model = model;
+        }
+    });
+
+    btnRestore.addEventListener('click', function() {
+        fetch('/api/config/default').then(function(r) { return r.json(); }).then(function(def) {
+            endpointInput.value = def.endpoint || '';
+            modelInput.value = def.model || '';
+            apiKeyInput.value = def.apiKey || '';
+            presetSelect.value = '';
+            settingsMsg.style.color = '#17a2b8';
+            settingsMsg.innerText = '已加载默认配置，请点击保存生效';
+        }).catch(function() {
+            settingsMsg.style.color = 'red';
+            settingsMsg.innerText = '获取默认配置失败';
+        });
+    });
+
+    // 页面加载时从 localStorage 恢复配置到 LLM_CONFIG
+    try {
+        var saved = JSON.parse(localStorage.getItem('llm_config') || 'null');
+        if (saved && typeof LLM_CONFIG !== 'undefined') {
+            LLM_CONFIG.endpoint = saved.endpoint || LLM_CONFIG.endpoint;
+            LLM_CONFIG.apiKey = saved.apiKey || LLM_CONFIG.apiKey;
+            LLM_CONFIG.model = saved.model || LLM_CONFIG.model;
+        }
+    } catch(e) {}
+
+    // 首次进入设置页面时自动加载设置
+    loadSettings();
+})();
+// ===== 设置页面逻辑 END =====
+
+// ===== MinerU PDF 解析服务配置 =====
+var mineruMode = 'v4'; // 'v1' = 纯文本, 'v4' = 图文
+window.setMineruMode = function(mode) {
+    mineruMode = mode;
+    var textBtn = document.getElementById('modeTextBtn');
+    var imageBtn = document.getElementById('modeImageBtn');
+    var desc = document.getElementById('modeDesc');
+    if (mode === 'v1') {
+        textBtn.style.cssText = 'flex:1; padding: 10px; font-size: 13px; border-radius: 8px; cursor: pointer; border: 2px solid #667eea; background: #667eea; color: #fff;';
+        imageBtn.style.cssText = 'flex:1; padding: 10px; font-size: 13px; border-radius: 8px; cursor: pointer; border: 2px solid #d1d5db; background: #fff; color: #333;';
+        desc.textContent = '使用 v1 接口，仅提取文本内容，速度快';
+    } else {
+        textBtn.style.cssText = 'flex:1; padding: 10px; font-size: 13px; border-radius: 8px; cursor: pointer; border: 2px solid #d1d5db; background: #fff; color: #333;';
+        imageBtn.style.cssText = 'flex:1; padding: 10px; font-size: 13px; border-radius: 8px; cursor: pointer; border: 2px solid #667eea; background: #667eea; color: #fff;';
+        desc.textContent = '使用 v4 接口，支持提取图片并下载 zip 结果包';
+    }
+};
+
+(function() {
+    var btnSave = document.getElementById('saveMineruSettings');
+    var baseUrlInput = document.getElementById('mineruBaseUrlInput');
+    var tokenInput = document.getElementById('mineruTokenInput');
+    var presetSelect = document.getElementById('mineruPresetSelect');
+    var statusDiv = document.getElementById('mineruStatus');
+    var msgDiv = document.getElementById('mineruSettingsMsg');
+
+    var MINERU_PRESETS = {
+        mineru_official: { baseUrl: 'https://mineru.net/api/v4' }
+    };
+
+    function loadMineruSettings() {
+        fetch('/api/mineru-config').then(function(r) { return r.json(); }).then(function(cfg) {
+            baseUrlInput.value = cfg.baseUrl || '';
+            tokenInput.value = cfg.fullToken || '';
+            if (cfg.hasToken) {
+                statusDiv.style.cssText = 'background:#d4edda;color:#155724;border:1px solid #c3e6cb;';
+                statusDiv.textContent = '✅ MinerU v4 API 已配置（支持图片提取）';
+            } else {
+                statusDiv.style.cssText = 'background:#fff3cd;color:#856404;border:1px solid #ffeeba;';
+                statusDiv.textContent = '⚠️ 未配置，将使用 v1 备用接口（仅文本解析，不支持图片）';
+            }
+            if (cfg.mode) {
+                setMineruMode(cfg.mode);
+            }
+            var preset = Object.keys(MINERU_PRESETS).find(function(k) {
+                return MINERU_PRESETS[k].baseUrl === cfg.baseUrl;
+            });
+            presetSelect.value = preset || '';
+        });
+    }
+
+    presetSelect.addEventListener('change', function(e) {
+        if (e.target.value && MINERU_PRESETS[e.target.value]) {
+            baseUrlInput.value = MINERU_PRESETS[e.target.value].baseUrl;
+        }
+    });
+
+    btnSave.addEventListener('click', function() {
+        var baseUrl = baseUrlInput.value.trim();
+        var token = tokenInput.value.trim();
+        if (!baseUrl || !token) {
+            msgDiv.style.color = 'red';
+            msgDiv.innerText = 'Base URL 和 Token 不能为空';
+            return;
+        }
+        fetch('/api/mineru-config', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ baseUrl: baseUrl, token: token, mode: mineruMode })
+        }).then(function(r) { return r.json(); }).then(function(data) {
+            if (data.success) {
+                msgDiv.style.color = 'green';
+                msgDiv.innerText = '保存成功！';
+                loadMineruSettings();
+            } else {
+                throw new Error(data.error || '保存失败');
+            }
+        }).catch(function(e) {
+            msgDiv.style.color = 'red';
+            msgDiv.innerText = '保存失败: ' + e.message;
+        });
+    });
+
+    loadMineruSettings();
+})();
+// ===== MinerU PDF 解析服务配置 END =====
+</script>
 </body>
 </html>

@@ -1,0 +1,13 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(node server.js)",
+      "Bash(npm install:*)",
+      "Bash(npx tailwindcss:*)",
+      "Bash(./node_modules/.bin/tailwindcss init:*)",
+      "Bash(npx husky:*)",
+      "Bash(start \"modern-ui\" cmd /c \"npm run dev > dev.log 2>&1\")",
+      "Bash(curl -s http://localhost:5176/api/config)"
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm run:*)",
+      "Bash(npm uninstall:*)",
+      "Bash(pkill -f \"vite\")",
+      "Bash(netstat -ano)",
+      "Bash(findstr :5174)",
+      "Bash(taskkill /PID 6192 /F)",
+      "Bash(kill -9 6192)",
+      "Bash(npm start:*)",
+      "Bash(findstr \":5176\")",
+      "Bash(taskkill /PID 31376 /F)",
+      "Bash(taskkill /F /PID 31376)",
+      "Bash(taskkill.exe /F /PID 31376)",
+      "Bash(curl -X POST -H \"Content-Type: application/json\" -d '{\"markdown\":\"test\", \"template\":{\"sections\":[]}}' http://localhost:3000/api/format)",
+      "Bash(curl -s -X POST -H \"Content-Type: application/json\" -d '{\"markdown\":\"test\", \"template\":{\"sections\":[]}}' http://localhost:3000/api/format)",
+      "Bash(findstr :3000)",
+      "Bash(curl -X POST -H \"Content-Type: application/json\" -d '{\"markdown\":\"张三\", \"template\":{\"sections\":[]}}' http://localhost:3000/api/format -s)",
+      "Bash(curl -v -X POST -H \"Content-Type: application/json\" -d '{\"markdown\":\"# 张三\\\\n\\\\n## 个人信息\\\\n- 姓名：张三\\\\n- 电话：13800138000\\\\n- 邮箱：zhangsan@example.com\\\\n- 地址：北京市海淀区\\\\n\\\\n## 教育背景\\\\n- 清华大学 计算机科学与技术 2018-2022\\\\n- GPA：3.8/4.0\\\\n\\\\n## 工作经历\\\\n- 字节跳动 前端工程师 2022-至今\", \"template\":{\"sections\":[]}}' http://localhost:3000/api/format)",
+      "Bash(curl -s -X POST -H \"Content-Type: application/json\" -d '{\"markdown\":\"# 张三\\\\n## 个人信息\\\\n- 电话: 13800138000\", \"template\":{\"sections\":[]}}' http://localhost:3000/api/format)",
+      "Bash(python -c \"import sys, json; data = json.loads\\(sys.stdin.read\\(\\)\\); print\\('Success:', data.get\\('success'\\)\\); print\\('Has formData:', 'formData' in data\\); print\\('formData type:', type\\(data.get\\('formData'\\)\\)\\)\")",
+      "Bash(curl -s -X POST -H \"Content-Type: application/json\" -d '{\"markdown\":\"# 张三\\\\n\\\\n## 个人信息\\\\n- 姓名：张三\\\\n- 电话：13800138000\\\\n- 邮箱：zhangsan@example.com\\\\n- 地址：北京市海淀区\\\\n\\\\n## 教育背景\\\\n- 清华大学 计算机科学与技术 2018-2022\\\\n- GPA：3.8/4.0\\\\n\\\\n## 工作经历\\\\n- 字节跳动 前端工程师 2022-至今\", \"template\":{\"sections\":[]}}' http://localhost:3000/api/format)",
+      "Bash(curl -X POST -H \"Content-Type: application/json\" -d '{\"markdown\":\"test\",\"template\":{\"sections\":[]}}' -s http://localhost:3000/api/format)",
+      "Bash(curl -s http://localhost:3000/api/template)",
+      "Bash(curl -s http://localhost:5176/api/template)",
+      "Bash(curl -X POST -H \"Content-Type: application/json\" -d '{\"markdown\":\"test\",\"template\":{\"sections\":[]}}' -s http://localhost:5176/api/format)",
+      "Bash(curl -X POST -H \"Content-Type: application/json\" -d '{\"markdown\":\"张三\\\\n电话：13800138000\\\\n邮箱：zhangsan@example.com\",\"template\":{\"sections\":[{\"id\":\"sec_personal\",\"name\":\"个人信息\",\"enabled\":true,\"allowMultiple\":false,\"fields\":[{\"id\":\"field_name\",\"label\":\"姓名\",\"type\":\"text\"},{\"id\":\"field_phone\",\"label\":\"电话\",\"type\":\"text\"},{\"id\":\"field_email\",\"label\":\"邮箱\",\"type\":\"text\"}]}]}}' -s http://localhost:5176/api/format)",
+      "Bash(curl -X POST -H \"Content-Type: application/json\" -d '{\"markdown\":\"测试\",\"template\":{\"sections\":[]}}' -s http://localhost:3000/api/format)",
+      "Bash(curl -X POST -H \"Content-Type: application/json\" -d '{\"markdown\":\"测试\",\"template\":{\"sections\":[]}}' -s http://localhost:5176/api/format)",
+      "Bash(findstr :5176)",
+      "Bash(findstr :5173)",
+      "Bash(taskkill /PID 11028 /F)",
+      "Bash(cmd //c \"taskkill /PID 11028 /F\")",
+      "Bash(start node:*)",
+      "Bash(curl -s -X POST -H \"Content-Type: application/json\" -d \"{\\\\\"action\\\\\":\\\\\"start\\\\\"}\" http://localhost:3000/api/ai-chat)",
+      "Bash(findstr :5177)"
+    ],
+    "additionalDirectories": [
+      "D:\\新创\\简历解析 - 0329基础版\\modern-ui\\src\\pages",
+      "d:\\新创\\简历解析 - 0329基础版\\modern-ui\\src\\pages\\ResumeScreening"
+    ]
+  }
+}
